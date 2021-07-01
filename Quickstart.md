@@ -1,1 +1,21 @@
-we need a Quickstart here.
+To install Rama in a exist Kubernetes 1.18 cluster, you need only two steps:
+
+## Step 1:
+
+Install Rama components:
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/oecp/rama/master/yamls/rama-init.yaml
+kubectl apply -f https://raw.githubusercontent.com/oecp/rama/master/yamls/rama-components.yaml
+```
+
+## Step 2:
+
+You can define your own container network all the time in a Rama cluster, by just applying **Network** and **Subnet** CRs.
+
+An overlay container network with one subnet will be the simplest way to get us a usable Kubernetes cluster. To do this, all you need is to apply an **Network** and a **Subnet**, which also can be done by apply the sample yaml:
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/oecp/rama/master/yamls/overlay-sample.yaml
+```
+
