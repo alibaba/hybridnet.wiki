@@ -1,4 +1,4 @@
-To install Rama in a exist Kubernetes 1.18 cluster, you need only two steps:
+To install Rama in a exist Kubernetes (version > 1.16) cluster, you need only two steps:
 
 ## Step 1:
 
