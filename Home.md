@@ -13,12 +13,11 @@ Hybridnet is a Kubernetes container network implement which designed for hybri
 
 ### Latest Release
 
-- [Python Package Index](https://pypi.python.org/pypi/shadowsocks)
+- [dockerhub repos](https://hub.docker.com/u/hybridnetdev)
 
 ### Questions
 
 Make sure to read [Contribute to Hybridnet](https://github.com/alibaba/hybridnet/blob/master/CONTRIBUTING.md) first before you submit issues or ask questions.
 
-- [Troubleshooting]
-- [Mailing list]
-- [Issue Tracker]
+- [Troubleshooting](https://github.com/shadowsocks/shadowsocks/wiki/Troubleshooting)
+- [Issue Tracker](https://github.com/alibaba/hybridnet/issues)
