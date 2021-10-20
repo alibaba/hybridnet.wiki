@@ -9,7 +9,7 @@ kubectl apply -f https://raw.githubusercontent.com/alibaba/hybridnet/main/yamls/
 kubectl apply -f https://raw.githubusercontent.com/alibaba/hybridnet/main/yamls/hybridnet-components.yaml
 ```
 
-## Configure an simple overlay environment
+## Configure
 
 You can define your own container network all the time in a Hybridnet cluster, by just applying **Network** and **Subnet** CRs. A Hybridnet cluster without **Network** and **Subnet** cannot work.
 
