@@ -1,6 +1,6 @@
 To install Hybridnet in a exist Kubernetes (version > 1.16) cluster, you need only two steps:
 
-## Step 1
+## Initialize
 
 Install Hybridnet components:
 
@@ -9,7 +9,7 @@ kubectl apply -f https://raw.githubusercontent.com/alibaba/hybridnet/main/yamls/
 kubectl apply -f https://raw.githubusercontent.com/alibaba/hybridnet/main/yamls/hybridnet-components.yaml
 ```
 
-## Step 2
+## Configure an simple overlay environment
 
 You can define your own container network all the time in a Hybridnet cluster, by just applying **Network** and **Subnet** CRs. A Hybridnet cluster without **Network** and **Subnet** cannot work.
 
