@@ -60,6 +60,6 @@ spec:
 
 Let's suppose `eth0` is the actual NIC which Hybridnet is using. Value of `spec.netID` determines whether or not Hybirdnet will generate a vlan subinterface for `eth0`. If `spec.netID` is 0, Hybridnet will use `eth0` as the output interface of container network packets, which means the container network packets will not get any VLAN id before getting through `eth0`. If `spec.netID` is not 0, let's make it 10, Hybridnet will generate a vlan subinterface named `eth0.10` as the output interface of container network packets, so the packets will get a VLAN id of 10 before getting through `eth0`.
 
-Talking back to gateway ip. We need to make sure the gateway ip in the same VLAN of **Subnet**'s `spec.netID`, if `spec.netID` is not 0. And if `spec.netID` is 0, the gateway ip need to be in the same VLAN of Node. In another words, an ARP packet (with or without an VLAN id, depends on `spec.netID`), requests to gateway ip and is sent through the NIC that Hybridnet is using, needs to can be responded.
+Talking back to gateway ip. We need to make sure the gateway ip is in the same VLAN of **Subnet**'s `spec.netID`, if `spec.netID` is not 0. And if `spec.netID` is 0, the gateway ip need to be in the same VLAN of Node. In another words, an ARP packet (with or without an VLAN id, depends on `spec.netID`), requests to gateway ip and is sent through the NIC that Hybridnet is using, needs to can be responded.
 
 Underlay pods in Hybridnet send 
