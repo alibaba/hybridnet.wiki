@@ -26,7 +26,7 @@ spec:
   type: Underlay
 status:
   lastAllocatedSubnet: underlay-subnet1
-  nodeList:                        
+  nodeList:                                           # Selected nodes.
   - network-test00002
   - network-test00003
   statistics:
