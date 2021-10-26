@@ -23,5 +23,5 @@ Hybridnet is a Kubernetes container network implement which designed for hybri
 
 Make sure to read [Contribute to Hybridnet](https://github.com/alibaba/hybridnet/blob/master/CONTRIBUTING.md) first before you submit issues or ask questions.
 
-- [Troubleshooting](https://github.com/shadowsocks/shadowsocks/wiki/Troubleshooting)
+- [Troubleshooting](https://github.com/alibaba/hybridnet/wiki/Troubleshooting)
 - [Issue Tracker](https://github.com/alibaba/hybridnet/issues)
