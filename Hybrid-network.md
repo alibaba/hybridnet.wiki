@@ -8,7 +8,7 @@ Overlay container network is always welcome to adapt to different complicating n
 
 Based on such assumption, the underlay network in Hybridnet is designed to provide a method to interconnect the container network and network environment outside the cluster. Meanwhile, the magic is, overlay network and underlay network can work together in a Hybridnet cluster.
 
-For the both direction accessing between overlay Pods and underlay Pods, Hybridnet will consider it a special case for overlay traffic and build connections for it. But when it comes to the traffic between underlay Pods(or underlay pods to Nodes and addresses outside the cluster), it will still be handled as underlay traffic. Using underlay and overlay network at the same time, you can keep the both advantages of overlay network's being decoupled from the underlaying network infrastructure and underlay network's high performance.
+For the both direction accessing between overlay Pods and underlay Pods, Hybridnet will consider it a special case for overlay traffic and build connections for it. But when it comes to the traffic between underlay Pods(or underlay pods to Nodes and addresses outside the cluster), it will still be handled as underlay traffic.
 
-In this way, Hybridnet introduce a new network deploying assumption to private cloud service provider: **always overlay** + **optional underlay**
+Using underlay and overlay network at the same time, we can keep the both advantages of overlay network's being decoupled from the underlaying network infrastructure and underlay network's high performance. For the private cloud service providers, they can also simplify their network deploying solution by keep the core platform components in overlay mode and add underlay network configuration optionally.
 
