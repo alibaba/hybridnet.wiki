@@ -37,7 +37,7 @@ status:
   - underlay-subnet1
 ```
 
-A **Network** need at least one **Subnet** to provide address management information for pod ip allocation. For underlay container network, Hybridnet provide a capability which is almost the combination of [macvlan](https://www.cni.dev/plugins/current/main/macvlan/) and [vlan](https://github.com/containernetworking/plugins/tree/master/plugins/main/vlan) cni implement. Underlay pod ip addresses in Hybridnet seems like a series of extra ip addresses on K8s Nodes (use the same MAC addresses), which can also send out packets with a specific VLAN id.
+A **Network** need at least one **Subnet** to provide address management information for Pod ip address allocation. For underlay container network, Hybridnet provide a capability which is almost the combination of [macvlan](https://www.cni.dev/plugins/current/main/macvlan/) and [vlan](https://github.com/containernetworking/plugins/tree/master/plugins/main/vlan) cni implement. Underlay Pod ip addresses in Hybridnet seems like a series of extra ip addresses on K8s Nodes (use the same MAC addresses), which can also send out packets with a specific VLAN id.
 
 Before applying a **Subnet**, we need to make sure the **Subnet**'s gateway ip does exist in the environment and the NIC which Hybridnet use is attached to the same VLAN with the gateway ip.
 
