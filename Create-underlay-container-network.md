@@ -1,6 +1,6 @@
 If you have not installed Hybridnet in the cluster, first you need to [initialize Hybridnet components](https://github.com/alibaba/hybridnet/wiki/Quickstart#initialize). 
 
-Almost like creating an overlay environment, at least one Subnet and one underlay Network is needed to create an underlay container network environment, but the biggest difference is we need to decide how to group Nodes in the cluster. The general description for a group of Nodes in the same **Network** is, the NICs on every node actually used by underlay container network need to be attached to the same VLAN.
+Almost like creating an overlay environment, at least one **Subnet** and one underlay **Network** is needed to create an underlay container network environment, but the biggest difference is we need to decide how to group Nodes in the cluster. The general description for a group of Nodes in the same **Network** is: the NICs actually used by underlay container network on every node need to be attached to the same VLAN.
 
 Hybridnet use Selector/Label in Kubernetes to differ nodes in different groups. To group Nodes in the cluster, we need to define a label for each group of Nodes and label each group of them with a different label. Then we need to create a **Network** for every Node group, which has a specific `.spec.nodeSelector` field for the group label.
 
