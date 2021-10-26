@@ -6,5 +6,6 @@ Overlay container network is always welcome to adapt to different complicating n
 1. IP addresses in an overlay container network is unreachable for addresses outside the cluster 
 2. Overlay techs have extra performance loss
 
-Based on such 
+Based on such assumption, the underlay network in Hybridnet is designed to provide a method to interconnect the container network and network environment outside the cluster.
+
 
