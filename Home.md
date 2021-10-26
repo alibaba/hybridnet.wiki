@@ -10,7 +10,7 @@ Hybridnet is a Kubernetes container network implement which designed for hybri
     * [API description](https://github.com/alibaba/hybridnet/blob/main/docs/crd.md)
     * [Create overlay container network](https://github.com/oecp/rama/wiki/Create-overlay-container-network)
     * [Create underlay container network](https://github.com/oecp/rama/wiki/Create-underlay-container-network)
-    * [Hybrid networking](https://github.com/oecp/rama/wiki/Hybrid-networking)
+    * [Hybrid network](https://github.com/oecp/rama/wiki/Hybrid-network)
     * [Change default network type](https://github.com/oecp/rama/wiki/Change-default-network-type)
 - Advanced Features
     * [Static pod ip addresses for StatefulSet]()
