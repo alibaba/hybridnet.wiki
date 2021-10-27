@@ -10,6 +10,8 @@ spec:
     spec:
       containers:
       - name: hybridnet-manager
+        command:
+        - /hybridnet/hybridnet-manager
         args:
         - --default-ip-retain=false
 ```
