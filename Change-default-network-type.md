@@ -4,7 +4,8 @@ To specify the default network, we need to change the environment variable `DEFA
 ```yaml
 spec:
   containers:
-    - env:
+    - name: hybridnet-manager            # or hybridnet-webhook
+      env:
         - name: DEFAULT_NETWORK_TYPE
           value: Overlay                 # "Overlay" or "Underlay", default "Underlay" if environment variable not configured. 
 ```
