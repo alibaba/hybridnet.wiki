@@ -13,7 +13,7 @@ spec:
   template:
     metadata:
       annotations:
-        networking.alibaba.com/network-type: Overlay  // All the Pods created by this deployment need to be overlay.
+        networking.alibaba.com/network-type: Overlay       # All the Pods created by this deployment need to be overlay.
       labels:
         app: curl
     spec:
