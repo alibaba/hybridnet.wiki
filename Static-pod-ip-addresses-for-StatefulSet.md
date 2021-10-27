@@ -2,7 +2,17 @@ Hybridnet will keep a Pod's ip address retained if the Pod belongs to a Stateful
 
 Retaining StatefulSet Pods' addresses is enabled by default. But it also brings problem if not all the StatefulSet Pods need their ip address to be retained. For an underlay Pod, having a static ip address will limit the range of Nodes that the Pod can be scheduled.
 
-We can change the global default behavior of retaining StatefulSet Pod ip addresses by changing the `--default-ip-retain` parameter of hybridnet-manager and hybridnet-webhook Pods. Obviously, it's `true` by default.
+We can change the global default behavior of retaining StatefulSet Pod ip addresses by changing the `--default-ip-retain` parameter of hybridnet-manager and hybridnet-webhook Pods. Obviously, it's `true` by default. For example:
+
+```yaml
+spec:
+  template:
+    spec:
+      containers:
+      - name: hybridnet-manager
+        args:
+        - --default-ip-retain=false
+```
 
 Using a special annotation of `"networking.alibaba.com/ip-retain"` in the StatefulSet Pod template, we can change the behavior of a single StatefulSet too, which is a higher priority setting than global behavior. For example:
 
