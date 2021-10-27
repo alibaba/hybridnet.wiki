@@ -14,7 +14,7 @@ overlay-subnet1           4         10.14.100.0/24                         10.14
 underlay-subnet1          4         192.168.56.0/24   192.168.56.8         192.168.56.1   247     6      241         0       underlay-network1
 [root@network-test00002 ~]#
 [root@network-test00002 ~]#
-[root@network-test00002 ~]# kubectl get ipinstance
+[root@network-test00002 ~]# kubectl get ipinstance -n default
 NAME            IP                 GATEWAY        PODNAME                                      NODE                SUBNET             NETWORK
 192-168-56-16   192.168.56.16/24   192.168.56.1   nginx-deployment-fb7b8d877-97k5m             network-test00003   underlay-subnet1   underlay-network1
 192-168-56-17   192.168.56.17/24   192.168.56.1   nginx-deployment-fb7b8d877-m8srv             network-test00003   underlay-subnet1   underlay-network1
