@@ -9,3 +9,5 @@ spec:
         - name: DEFAULT_NETWORK_TYPE
           value: Overlay                 # "Overlay" or "Underlay", default "Underlay" if environment variable not configured. 
 ```
+
+Changing default network type is a runtime capability, it only effects the Pods which are created after the changes are made.
