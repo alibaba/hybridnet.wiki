@@ -1,2 +1,2 @@
-| [Wiki Home](https://github.com/alibaba/hybridnet/wiki) | [Download](https://hub.docker.com/u/hybridnetdev) | [Quickstart](https://github.com/oecp/rama/wiki/Quickstart) | [Troubleshooting](https://github.com/alibaba/hybridnet/wiki/Troubleshooting) |
+| [Wiki Home](https://github.com/alibaba/hybridnet/wiki) | [Download](https://hub.docker.com/r/hybridnetdev/hybridnet/tags) | [Quickstart](https://github.com/oecp/rama/wiki/Quickstart) | [Troubleshooting](https://github.com/alibaba/hybridnet/wiki/Troubleshooting) |
 --- | --- | --- | --- 
