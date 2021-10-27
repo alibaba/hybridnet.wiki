@@ -34,5 +34,5 @@ spec:
         image: tutum/curl:alpine
 ```
 
-
+If a StatefulSet Pod has a retained ip address and has been change to not retain ip address any more, the exist retained ip address will be reallocated after the Pod is rebuilt.
   
