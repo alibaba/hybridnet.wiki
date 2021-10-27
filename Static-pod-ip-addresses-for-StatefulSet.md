@@ -1,6 +1,6 @@
-Hybridnet will keep the Pods' ip addresses retained if these Pods are belong to a StatefulSet. That means, once some Pods of a StatefulSet are created, their ip addresses will not change if the owner StatefulSet has not been deleted.
+Hybridnet will keep a Pod's ip address retained if the Pod belongs to a StatefulSet. That means, once a Pod of a StatefulSet are created, its ip addresses will not change only if the owner StatefulSet is deleted.
 
-Retaining StatefulSet Pods' address is enabled by default. But it also brings problem if not all the StatefulSet Pods need their ip address to be retained. For an underlay Pod, having a static ip address will limit the range of Nodes that the Pod can be scheduled.
+Retaining StatefulSet Pods' addresses is enabled by default. But it also brings problem if not all the StatefulSet Pods need their ip address to be retained. For an underlay Pod, having a static ip address will limit the range of Nodes that the Pod can be scheduled.
 
 We can change the global default behavior of retaining StatefulSet Pod ip addresses by changing the `--default-ip-retain` parameter of hybridnet-manager and hybridnet-webhook Pods. Obviously, it's `true` by default.
 
@@ -35,4 +35,36 @@ spec:
 ```
 
 If a StatefulSet Pod has a retained ip address and has been change to not retain ip address any more, the exist retained ip address will be reallocated after the Pod is rebuilt.
-  
+
+Static ip addresses can also be specified manually. We can use the `"networking.alibaba.com/ip-pool"` annotation to specify a list of ip addresses for StatefulSet Pods to use. At the same time, we need to specify the **Network** by `"networking.alibaba.com/specified-network"` annotation and all the ip addresses in list should belong to the **Network**. For example:
+
+```yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: curl-ss
+spec:
+  selector:
+    matchLabels:
+      app: curl-ss
+  replicas: 3
+  serviceName: "curl"
+  template:
+    metadata:
+      annotations:
+        networking.alibaba.com/ip-pool: "192.168.56.101,192.168.56.102,192.168.56.254".     # Specify the ip address list.
+        networking.alibaba.com/specified-network: network1                                  # Specify the Network.
+      labels:
+        app: curl-ss
+    spec:
+      containers:
+      - args:
+        - -c
+        - sleep 999999999
+        command:
+        - /bin/sh
+        name: curl
+        image: tutum/curl:alpine
+```
+
+
