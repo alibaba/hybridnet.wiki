@@ -4,7 +4,7 @@ Retaining StatefulSet Pods' addresses is enabled by default. But it also brings 
 
 We can change the global default behavior of retaining StatefulSet Pod ip addresses by changing the `--default-ip-retain` parameter of hybridnet-manager and hybridnet-webhook Pods. Obviously, it's `true` by default.
 
-Using a special annotation of `"networking.alibaba.com/ip-retain"` in the StatefulSet Pod, we can change the behavior of a single StatefulSet too, which is a higher priority setting than global behavior. For example:
+Using a special annotation of `"networking.alibaba.com/ip-retain"` in the StatefulSet Pod template, we can change the behavior of a single StatefulSet too, which is a higher priority setting than global behavior. For example:
 
 ```yaml
 apiVersion: apps/v1
@@ -36,7 +36,7 @@ spec:
 
 If a StatefulSet Pod has a retained ip address and has been change to not retain ip address any more, the exist retained ip address will be reallocated after the Pod is rebuilt.
 
-Static ip addresses can also be specified manually. We can use the `"networking.alibaba.com/ip-pool"` annotation to specify a list of ip addresses for StatefulSet Pods to use. At the same time, we need to specify the **Network** by `"networking.alibaba.com/specified-network"` annotation and all the ip addresses in list should belong to the **Network**. For example:
+Static ip addresses can also be specified manually. We can use the `"networking.alibaba.com/ip-pool"` annotation to specify a list of ip addresses for StatefulSet Pods to use in StatefulSet Pod template. At the same time, we need to specify the **Network** by `"networking.alibaba.com/specified-network"` annotation and all the ip addresses in list should belong to the **Network**. For example:
 
 ```yaml
 apiVersion: apps/v1
