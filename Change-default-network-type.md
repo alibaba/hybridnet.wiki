@@ -3,7 +3,6 @@ Because overlay and underlay network can exist in one cluster at the same time, 
 To specify the default network, we need to change the environment variable `DEFAULT_NETWORK_TYPE` of hybridnet-manager and hybridnet-webhook Pods as follows:
 ```yaml
 spec:
-  ...
   containers:
     - env:
         - name: DEFAULT_NETWORK_TYPE
