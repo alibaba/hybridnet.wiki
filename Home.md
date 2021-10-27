@@ -13,7 +13,7 @@ Hybridnet is a Kubernetes container network implement which designed for hybri
     * [Hybrid network](https://github.com/oecp/rama/wiki/Hybrid-network)
     * [Change default network type](https://github.com/oecp/rama/wiki/Change-default-network-type)
 - Advanced Features
-    * [Static pod ip addresses for StatefulSet](https://github.com/oecp/rama/wiki/Static-pod-ip-addresses-for-StatefulSete)
+    * [Static pod ip addresses for StatefulSet](https://github.com/oecp/rama/wiki/Static-pod-ip-addresses-for-StatefulSet)
 
 ### Latest Release
 
