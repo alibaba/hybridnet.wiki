@@ -2,6 +2,8 @@ Hybridnet does not implement Kubernetes service and policy itself. Normally, we 
 
 [Cilium](https://cilium.io/) is an ebpf-based networking and security system. It provides a more efficient service/policy implementation and lots of advanced operating metrics. Here we provide an experimental method to deploy a Kubernetes cluster along with Hybridnet and Cilium (without Kube-proxy).
 
+The integration solution is based on Cilium's [Generic Veth Chaining](https://docs.cilium.io/en/v1.10/gettingstarted/cni-chaining-generic-veth/).
+
 ## Environment information
 
 Cilium has a specific description for [system requirements](https://docs.cilium.io/en/v1.10/operations/system_requirements/). In this experiment, we use such a environment:
