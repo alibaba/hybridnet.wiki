@@ -7,7 +7,7 @@ The integration solution is based on Cilium's [Generic Veth Chaining](https://do
 ## Environment information
 
 Cilium has a specific description for [system requirements](https://docs.cilium.io/en/v1.10/operations/system_requirements/). In this experiment, we use such a environment:
-* Two ECS on [aliyun.com](aliyun.com), one master and one worker.
+* Two ECS machines on [aliyun.com](aliyun.com), one master and one worker.
 * Centos 8 OS for kernel version of 4.18.0-348.2.1.el8_5.x86_64
 * Cilium version: 1.10.5
 * Kubernetes version: 1.20.13
