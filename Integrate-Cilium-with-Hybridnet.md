@@ -75,7 +75,7 @@ For every node of cluster, remove the Hybridnet configuration file:
 
 ## Connectivity test
 
-Reference to [cilium connectivity tests doc](https://docs.cilium.io/en/v1.10/operations/troubleshooting/#cilium-connectivity-tests), we can test if Cilium and Hybridnet work correctly by such two commands:
+Reference to [cilium connectivity tests doc](https://docs.cilium.io/en/v1.10/operations/troubleshooting/#cilium-connectivity-tests), we test if Cilium and Hybridnet are working correctly by such commands:
 ```
 kubectl create ns cilium-test
 kubectl apply --namespace=cilium-test -f https://raw.githubusercontent.com/cilium/cilium/v1.10/examples/kubernetes/connectivity-check/connectivity-check.yaml
