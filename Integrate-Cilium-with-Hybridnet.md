@@ -84,7 +84,7 @@ wget https://raw.githubusercontent.com/cilium/cilium/v1.10/examples/kubernetes/c
 sed -i 's/google/alibaba/g' ./connectivity-check.yaml
 kubectl apply --namespace=cilium-test -f ./connectivity-check.yaml
 ```
-Because the access to "google.com" is forbidden on these ECS machines, we change the "google.com" to "alibaba.com" in the test case of "pod-to-external-fqdn-allow". In the experimental environment, we get the results above:
+Because the access to "google.com" is forbidden on these ECS machines in the experimental environment, we change the "google.com" to "alibaba.com" in the test case of "pod-to-external-fqdn-allow". Then we get the results above:
 ```
 [root@iZf8zcj7vnz8u4jzgg9lgaZ ~]# kubectl get po -n cilium-test -owide
 NAME                                                      READY   STATUS    RESTARTS   AGE     IP              NODE                      NOMINATED NODE   READINESS GATES
