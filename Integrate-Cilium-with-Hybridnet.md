@@ -84,7 +84,7 @@ kubectl apply --namespace=cilium-test -f https://raw.githubusercontent.com/ciliu
 ```
 
 
-In the experiment environment, we get the result above: (`pod-to-external-fqdn-allow` failed just because the access to **www.google.com** is forbidden on these ECS machines)
+In the experimental environment, we get the result above: (`pod-to-external-fqdn-allow` failed just because the access to **www.google.com** is forbidden on these ECS machines)
 ```
 [root@iZf8zcj7vnz8u4jzgg9lgaZ ~]# kubectl get po -n -owide -n cilium-test -owide
 NAME                                                     READY   STATUS             RESTARTS   AGE     IP              NODE                      NOMINATED NODE   READINESS GATES
