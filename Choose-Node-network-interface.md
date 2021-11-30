@@ -16,4 +16,4 @@ spec:
         - --prefer-vxlan-interfaces=eth0,ens23
 ```
 
-Both of the two parameter support to be passed as a string of interface name list. Hybridnet-daemon will check if every interface name in the list(from left to right) exist on node and pick the first one that exist as the target network interface.
+Both of the two parameter support to be passed as a string of interface name list. Hybridnet-daemon will check if every interface name in the list (from left to right) exist on node and pick the first one that exist as the target network interface.
