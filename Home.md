@@ -16,6 +16,7 @@ Hybridnet is a Kubernetes container network implement which designed for hybri
     * [Change default network type](https://github.com/oecp/rama/wiki/Change-default-network-type)
 - Advanced Features
     * [Specify network type for Pods](https://github.com/oecp/rama/wiki/Specify-network-type-for-Pods)
+    * [Create Pods in specific Network](https://github.com/oecp/rama/wiki/Create-Pods-in-specific-Network)
     * [Static pod ip addresses for StatefulSet](https://github.com/oecp/rama/wiki/Static-pod-ip-addresses-for-StatefulSet)
     * [Integrate Cilium with Hybridnet](https://github.com/oecp/rama/wiki/Integrate-Cilium-with-Hybridnet)
 
