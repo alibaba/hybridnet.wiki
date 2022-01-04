@@ -16,7 +16,7 @@ spec:
         - --default-ip-retain=false
 ```
 
-Using a special annotation of `"networking.alibaba.com/ip-retain"` in the StatefulSet Pod template, we can change the behavior of a single StatefulSet too, which is a higher priority setting than global behavior. For example:
+Using a special annotation of `"networking.alibaba.com/ip-retain"` in the StatefulSet Pod template, we can change the behavior of a specific StatefulSet too, which has a higher priority than the global behavior behavior. For example:
 
 ```yaml
 apiVersion: apps/v1
