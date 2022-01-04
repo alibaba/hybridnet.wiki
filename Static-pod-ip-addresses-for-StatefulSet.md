@@ -79,4 +79,5 @@ spec:
         image: tutum/curl:alpine
 ```
 
+The ip addresses in the specific list will be consumed in order from left to right, e.g., `curl-ss-0` will have an address of `192.168.56.101`.
 
