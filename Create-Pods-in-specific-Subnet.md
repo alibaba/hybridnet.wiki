@@ -39,7 +39,6 @@ spec:
   template:
     metadata:
       annotations:
-        networking.alibaba.com/specified-network: network1 
         networking.alibaba.com/specified-subnet: subnet1 
       labels:
         app: curl
