@@ -2,16 +2,6 @@ Annotate the pod with `"networking.alibaba.com/specified-subnet"` set to a name 
 ```yaml
 ---
 apiVersion: networking.alibaba.com/v1
-kind: Network
-metadata:
-  name: network1
-spec:
-  netID: 4
-  type: Overlay
-  switchID: "switch1"
-
----
-apiVersion: networking.alibaba.com/v1
 kind: Subnet
 metadata:
   name: subnet1
