@@ -18,4 +18,4 @@ If you started with [Quickstart](https://github.com/oecp/rama/wiki/Quickstart), 
 helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set advancedSettings.defualtNetworkType=Underlay
 ```
 
-Changing default network type is a runtime capability, it only effects the Pods which are created after the changes are made.
+Changing default network type is a runtime capability, it only effects the Pods which are created after the change.
