@@ -12,7 +12,7 @@ spec:
           value: Overlay                 # "Overlay" or "Underlay", default "Underlay" if environment variable not configured. 
 ```
 
-If you are using the [hybridnet online helm chart](https://artifacthub.io/packages/search?repo=hybridnet), operations should be much easier:
+If you started with [Quickstart](https://github.com/oecp/rama/wiki/Quickstart), or you are using the [hybridnet online helm chart](https://artifacthub.io/packages/search?repo=hybridnet), operations should be much easier:
 ```shell
 # Change default network type to Underlay
 helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set advancedSettings.defualtNetworkType=Underlay
