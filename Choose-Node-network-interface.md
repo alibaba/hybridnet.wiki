@@ -1,4 +1,6 @@
-Like other most CNI implement, Hybridnet need an actual network interface of Node to take the responsibility of delivery of packets.
+Like other most CNI implement, hybridnet need an actual network interface of Node to take the responsibility of delivery of packets.
+
+> It's important to confirm that which Node NIC need to be used before deploying, or you might have to face the risk of rebooting the machine.  
 
 Hybridnet-daemon Pods controls the data plane configuration on every Node, e.g., iptables rule, policy routes, and are deployed by a DaemonSet. We can specify the actual Node network interface by `--prefer-vlan-interfaces` and `--prefer-vxlan-interfaces` parameters of hybridnet-daemon. For example:
 
