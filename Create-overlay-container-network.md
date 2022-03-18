@@ -1,6 +1,6 @@
-Creating an overlay network is exactly what we do in [Quickstart](https://github.com/oecp/rama/wiki/Quickstart). 
+Using the helm chart in [Quickstart](https://github.com/oecp/rama/wiki/Quickstart), an overlay Network will always be created. 
 
-If you have not installed Hybridnet in the cluster, first you need to [initialize Hybridnet components](https://github.com/alibaba/hybridnet/wiki/Quickstart#initialize). 
+Hybridnet use VXLAN as the only encapsulation protocol to build overlay network. Differ from Flannel, hybridnet will not allocate subnets for every node, which give a great flexibility.
 
 Just like what we see in the [overlay sample yaml](https://github.com/alibaba/hybridnet/blob/main/samples/vxlan-overlay.yaml), at least one **Subnet** and one overlay **Network** is needed.
 
