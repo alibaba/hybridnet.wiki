@@ -10,7 +10,7 @@ Based on such assumption, the underlay network in hybridnet is designed to provi
 
 For the both direction accessing between overlay Pods and underlay Pods, hybridnet will consider it a special case for overlay traffic and build connections for it. But when it comes to the traffic between underlay Pods(or underlay pods to Nodes and addresses outside the cluster), it will still be handled as underlay traffic.
 
-> To be more clearly, you can regard the ip address of underlay Pod as two: an overlay ip address and an underlay ip address which have the same value. An underlay Pod use its overlay ip address when it communicates with an overlay Pod, and use its underlay ip address in other situations. Since this, obviously, all the **Subnet** cannot be overlapped whether it is underlay or overlay.
+> To be more clearly, you can regard the ip address of underlay Pod as two: an overlay ip address and an underlay ip address which have the same value. An underlay Pod use its overlay ip address when it communicates with an overlay Pod, and use its underlay ip address in other situations. Since this, obviously, all the **Subnet** objects cannot be overlapped whether it is underlay or overlay.
 
 Using underlay and overlay network at the same time, we can keep the both advantages of overlay network's being decoupled from the underlaying network infrastructure and underlay network's high performance. For the private cloud service providers, they can also simplify their network deploying solution by keep the core platform components in overlay mode and add underlay network configuration optionally.
 
