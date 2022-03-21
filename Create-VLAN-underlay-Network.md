@@ -1,8 +1,8 @@
 To deploy a hybridnet cluster with VLAN network, you can [install hybridnet](https://github.com/alibaba/hybridnet/wiki/Quickstart) with default configuration firstly, then [change the default network type](https://github.com/alibaba/hybridnet/wiki/Change-default-network-type) to Underlay. 
 
-Look at the [VLAN underlay sample](https://github.com/alibaba/hybridnet/blob/main/samples/vlan-underlay.yaml), you will get the basic configuration of creating a VLAN Network. In a word, just create a Network with a `VLAN` valued `spec.mode` field  (or empty, `VLAN` is the default mode for an Underlay-type Network). 
+Look at [VLAN underlay sample](https://github.com/alibaba/hybridnet/blob/main/samples/vlan-underlay.yaml), you will get the basic configuration of creating a VLAN Network. In a word, just create a Network with a `VLAN` valued `spec.mode` field  (or empty, `VLAN` is the default mode for an Underlay-type Network). 
 
-Almost like creating an overlay environment, creating an VLAN underlay container network needs at least one underlay **Network** with `Vlan` mode (followed **Subnet** is also needed, a Network always needs at least one Subnet to provide address management information).
+Almost like creating an overlay environment, creating an VLAN underlay container network needs at least one underlay Network with `VLAN` mode (followed **Subnet** is also needed, a Network always needs at least one Subnet to provide address management information).
 
 The biggest difference between creating an Overlay Network and an Underlay Network is that we need to group Nodes in the cluster. Every Node in the same "Underlay Network" group needs to have some common networking properties, e.g., in the same VLAN, belongs to the same TOR switch.
 
