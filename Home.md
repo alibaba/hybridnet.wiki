@@ -10,8 +10,8 @@ Hybridnet is a Kubernetes container network implement which designed for hybri
     * [Statistics](https://github.com/oecp/rama/wiki/Statistics)
 - Configuration
     * [API description](https://github.com/alibaba/hybridnet/blob/main/docs/crd.md)
-    * [Create VXLAN overlay container network](https://github.com/oecp/rama/wiki/Create-vxlan-overlay-container-network)
-    * [Create VLAN underlay container network](https://github.com/oecp/rama/wiki/Create-vlan-underlay-container-network)
+    * [Create VXLAN overlay Network](https://github.com/oecp/rama/wiki/Create-vxlan-overlay-Network)
+    * [Create VLAN underlay Network](https://github.com/oecp/rama/wiki/Create-vlan-underlay-Network)
     * [Change default network type](https://github.com/oecp/rama/wiki/Change-default-network-type)
     * [Choose Node network interface](https://github.com/oecp/rama/wiki/Choose-Node-network-interface)
 - Advanced Features
