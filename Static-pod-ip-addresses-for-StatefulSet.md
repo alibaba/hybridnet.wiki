@@ -1,8 +1,10 @@
 Hybridnet will keep a Pod's ip address retained if the Pod belongs to a StatefulSet. That means, once a Pod of a StatefulSet are created, its ip addresses will not change only if the owner StatefulSet is deleted.
 
-Retaining StatefulSet Pods' addresses is enabled by default. But it also brings problem if not all the StatefulSet Pods need their ip address to be retained. For an underlay Pod, having a static ip address will limit the range of Nodes that the Pod can be scheduled.
+Retaining StatefulSet Pods' addresses is enabled by default. But it also brings problem if not all the StatefulSets need their pods' ip address to be retained. For an underlay Pod, having a static ip address will limit the range of Nodes that the Pod can be scheduled.
 
-We can change the global default behavior of retaining StatefulSet Pod ip addresses by changing the `--default-ip-retain` parameter of hybridnet-manager and hybridnet-webhook Pods. Obviously, it's `true` by default. For example:
+We can change the global default behavior of retaining StatefulSet Pod ip addresses by changing the `--default-ip-retain` parameter of hybridnet-manager and hybridnet-webhook Pods. Obviously, it's `true` by default.
+
+For example:
 
 ```yaml
 spec:
@@ -16,7 +18,9 @@ spec:
         - --default-ip-retain=false
 ```
 
-Using a special annotation of `"networking.alibaba.com/ip-retain"` in the StatefulSet Pod template, we can change the behavior of a specific StatefulSet too, which has a higher priority than the global default behavior. For example:
+Using a special annotation of `"networking.alibaba.com/ip-retain"` in the StatefulSet Pod template, we can change the behavior of a specific StatefulSet too, which has a higher priority than the global default behavior.
+
+For example:
 
 ```yaml
 apiVersion: apps/v1
@@ -46,9 +50,11 @@ spec:
         image: tutum/curl:alpine
 ```
 
-If a StatefulSet Pod has a retained ip address and has been change to not retain ip address any more, the exist retained ip address will be reallocated after the Pod is rebuilt.
+If a StatefulSet Pod has a retained ip address and has been change to not retain ip address any more, the exist retained ip address will be freed after the Pod is rebuilt.
 
-Static ip addresses can also be specified manually. We can use the `"networking.alibaba.com/ip-pool"` annotation to specify a list of ip addresses for StatefulSet Pods to use in StatefulSet Pod template. At the same time, we need to specify the **Network** by `"networking.alibaba.com/specified-network"` annotation and all the ip addresses in list should belong to the **Network**. For example:
+Static ip addresses can also be specified manually. We can use the `"networking.alibaba.com/ip-pool"` annotation to specify a list of ip addresses for StatefulSet Pods in `template`. At the same time, we need to specify the Network by `"networking.alibaba.com/specified-network"` annotation and all the ip addresses in list should belong to the Network.
+
+For example:
 
 ```yaml
 apiVersion: apps/v1
