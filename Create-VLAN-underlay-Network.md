@@ -2,7 +2,11 @@ To deploy a hybridnet cluster with VLAN network, you can [install hybridnet](htt
 
 Look at the [VLAN underlay sample](https://github.com/alibaba/hybridnet/blob/main/samples/vlan-underlay.yaml), you will get the basic configuration of creating a VLAN Network. In a word, just create a Network with a `VLAN` valued `spec.mode` field  (or empty, `VLAN` is the default mode for an Underlay-type Network). 
 
-Almost like creating an overlay environment, creating an VLAN underlay container network needs at least one underlay **Network** with `Vlan` mode (followed **Subnet**s is also needed, a Network always needs at least one Subnet to provide address management information). But the biggest difference is we need to decide how to group Nodes in the cluster. The general description for a group of Nodes in the same **Network** is: the NICs actually used by underlay container network on every node need to be attached to the same VLAN.
+Almost like creating an overlay environment, creating an VLAN underlay container network needs at least one underlay **Network** with `Vlan` mode (followed **Subnet**s is also needed, a Network always needs at least one Subnet to provide address management information).
+
+The biggest difference between creating an Overlay Network and an Underlay Network is that we need to group Nodes in the cluster. Every Node in the same "Underlay Network" group needs to have some common networking properties, e.g., in the same VLAN, belongs to the same TOR switch.
+
+The general description for a group of Nodes in the same VLAN Network is: at least one NIC on every node need to be attached to the same VLAN.
 
 Hybridnet use Selector/Label in Kubernetes to differ nodes in different groups. To group Nodes in the cluster, we need to define a label for each group of Nodes and label each group of them with a different label (use `kubectl label` commands). Then we create a **Network** for every Node group with a specific `.spec.nodeSelector` field.
 
