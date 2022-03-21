@@ -1,4 +1,4 @@
-Once a Pod's network type is specified, it will always be created with the resources of specified type. The `"networking.alibaba.com/network-type"` annotation of Pods is used to specify network type.
+Once a Pod's network type is specified, it will always be created with the resources of specified type. The `"networking.alibaba.com/network-type"` annotation of Pods can be used to do this. Two types is available now, `Overlay` or `Underlay`.
 
 For example:
 
@@ -15,7 +15,7 @@ spec:
   template:
     metadata:
       annotations:
-        networking.alibaba.com/network-type: Overlay       # Overlay or Underlay. All the Pods created by this deployment will be overlay.
+        networking.alibaba.com/network-type: Overlay       # All the Pods created by this deployment will be overlay.
       labels:
         app: curl
     spec:
