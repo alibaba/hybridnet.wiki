@@ -5,7 +5,7 @@ Hybridnet is a Kubernetes container network implement which designed for hybri
 ### Quick Navigation
 
 - Getting Started
-    * [Introduce](https://github.com/oecp/rama/wiki/Introduce)
+    * [Quickstart](https://github.com/oecp/rama/wiki/Quickstart)
     * [Statistics](https://github.com/oecp/rama/wiki/Statistics)
 - Configuration
     * [API description](https://github.com/alibaba/hybridnet/blob/main/docs/crd.md)
