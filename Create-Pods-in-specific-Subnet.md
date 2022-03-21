@@ -1,4 +1,4 @@
-Annotate the pod with `"networking.alibaba.com/specified-subnet"` set to a name of specific **Subnet**. For example:
+Annotate the pod with `"networking.alibaba.com/specified-subnet"` to specify a Subnet. For example:
 ```yaml
 ---
 apiVersion: networking.alibaba.com/v1
