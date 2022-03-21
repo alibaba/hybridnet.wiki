@@ -1,4 +1,4 @@
-## Description for "hybridnet"
+## What's "hybridnet"
 
 Normally, for some applications（e.g., batch jobs), we don't care whether it will be accessed outside the cluster or it needs to run on a high performance network, but just need a separated network environment (a network namespace) for each of job while they can communicate with each other. Overlay network is always recommended for these cases.
 
