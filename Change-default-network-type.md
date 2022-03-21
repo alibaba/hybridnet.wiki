@@ -1,4 +1,4 @@
-Because overlay and underlay network can exist in one cluster at the same time, we need to specify the default network type in Hybridnet cluster. Default network type affects the creation of Pods which have none specified **Network** or network type.
+Because overlay and underlay network can exist in one cluster at the same time, we need to specify the default network type in Hybridnet cluster. Default network type affects the creation of Pods which have none specified Network or network type.
 
 To specify the default network, we need to change the environment variable `DEFAULT_NETWORK_TYPE` of **hybridnet-manager** and **hybridnet-webhook** Pods as follows:
 ```yaml
