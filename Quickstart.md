@@ -14,7 +14,7 @@ The trick is, the traffic between an overlay container and an underlay container
 >
 >Since this, obviously, all the Subnet cannot be overlapped whether it is underlay or overlay.
 
-## Install hybridnet
+## Install
 
 Use these commands to build a simplest hybridnet network environment:
 
