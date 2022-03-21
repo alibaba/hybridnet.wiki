@@ -1,4 +1,6 @@
-Once a Pod's network type is specified, hybridnet will always use resources of the specified type to create Pod. The `"networking.alibaba.com/network-type"` annotation of Pods is used to specify network type. For example:
+Once a Pod's network type is specified, hybridnet will always use resources of the specified type to create Pod. The `"networking.alibaba.com/network-type"` annotation of Pods is used to specify network type.
+
+For example:
 
 ```yaml
 apiVersion: apps/v1
