@@ -1,4 +1,4 @@
-# Quickstart
+## Quickstart
 
 To install Hybridnet in an exist Kubernetes (version > 1.16) cluster, you need a Kubernetes Services Proxy implementation first, e.g., iptables/ipvs mode Kube-proxy, Cilium with `bpf.hostRouting` enabled. Because Hybridnet does not implement Kubernetes Services Proxy itself.
 
@@ -12,7 +12,7 @@ helm repo update
 helm install hybridnet hybridnet/hybridnet -n kube-system
 ```
 
-# About "Hybrid network"
+## About "Hybrid network"
 
 It's always encouraged to use a "Hybrid mode" to deploy a hybridnet cluster, while overlay and underlay network can also be used separately. 
 
