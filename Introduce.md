@@ -12,7 +12,7 @@ helm repo update
 helm install hybridnet hybridnet/hybridnet -n kube-system
 ```
 
-## About "Hybrid network"
+## What's "hybrid network"
 
 It's always encouraged to use a "Hybrid mode" to deploy a hybridnet cluster, while overlay and underlay network can also be used separately. 
 
