@@ -1,4 +1,5 @@
-We can select a Network to create Pods by annotating the pod with `"networking.alibaba.com/specified-network"` to specify the name of Network. For example:
+Annotating pods with `"networking.alibaba.com/specified-network"` makes them be created in a specified Network. For example:
+
 ```yaml
 ---
 apiVersion: networking.alibaba.com/v1
