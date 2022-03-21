@@ -21,6 +21,7 @@ Hybridnet is a Kubernetes container network implement which designed for hybri
 ### Latest Release
 
 - [Dockerhub images](https://hub.docker.com/u/hybridnetdev)
+- [Helm charts](https://artifacthub.io/packages/helm/hybridnet/hybridnet)
 
 ### Questions
 
