@@ -1,8 +1,8 @@
-Hybridnet does not implement Kubernetes service and policy itself. Normally, we cannot just deploy Hybridnet without Kube-proxy. But except Kube-proxy, there are many other choices for Kubernetes service implementation. 
+Hybridnet does not implement Kubernetes service and policy itself. Normally, we cannot just deploy hybridnet without kube-proxy. But except kube-proxy, there are many other choices for Kubernetes service implementation. 
 
-[Cilium](https://cilium.io/) is an ebpf-based networking and security system. It provides a more efficient service/policy implementation and lots of advanced operating metrics. Here we provide an experimental method to deploy a Kubernetes cluster along with Hybridnet and Cilium (without Kube-proxy).
+[Cilium](https://cilium.io/) is an ebpf-based networking and security system. It provides a more efficient service/policy implementation and lots of advanced operating metrics. Here we provide an experimental method to deploy a Kubernetes cluster along with hybridnet and cilium (without kube-proxy).
 
-The integration solution is based on Cilium's [Generic Veth Chaining](https://docs.cilium.io/en/v1.10/gettingstarted/cni-chaining-generic-veth/).
+The integration solution is based on cilium's [Generic Veth Chaining](https://docs.cilium.io/en/v1.10/gettingstarted/cni-chaining-generic-veth/).
 
 ## Environment information
 
@@ -49,7 +49,7 @@ data:
     }
 ```
 
-Install Cilium 1.10.5:
+Install cilium 1.10.5:
 ```shell
 helm repo add cilium https://helm.cilium.io/
 
@@ -68,16 +68,16 @@ helm install cilium cilium/cilium --version 1.10.5 \
 
 ## Deploy Hybridnet
 
-Deploy Hybridnet with an overlay Network according to [Quickstart](https://github.com/oecp/rama/wiki/Quickstart).
+Deploy hybridnet with an overlay Network according to [Getting Started](https://github.com/oecp/rama/wiki/Getting-Started).
 
-For every node of cluster, remove the Hybridnet configuration file:
+For every node of cluster, remove the hybridnet configuration file:
 `rm /etc/cni/net.d/00-hybridnet.conflist`
 
-> The `coredns-xxx` pods need to be deleted for restaring after configuration file on every node is removed.
+> The `coredns-xxx` pods need to be deleted for restarting after configuration file on every node is removed.
 
 ## Connectivity test
 
-Reference to [cilium connectivity tests doc](https://docs.cilium.io/en/v1.10/operations/troubleshooting/#cilium-connectivity-tests), we test if Cilium and Hybridnet are working correctly using follow commands:
+Reference to [cilium connectivity tests doc](https://docs.cilium.io/en/v1.10/operations/troubleshooting/#cilium-connectivity-tests), we test if cilium and hybridnet are working correctly using follow commands:
 ```
 kubectl create ns cilium-test
 wget https://raw.githubusercontent.com/cilium/cilium/v1.10/examples/kubernetes/connectivity-check/connectivity-check.yaml
