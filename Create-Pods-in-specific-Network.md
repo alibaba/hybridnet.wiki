@@ -1,4 +1,6 @@
-Annotating pods with `"networking.alibaba.com/specified-network"` makes them be created in a specified Network. For example:
+Annotating pods with `"networking.alibaba.com/specified-network"` makes them be created in a specified Network.
+
+For example:
 
 ```yaml
 ---
