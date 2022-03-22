@@ -29,7 +29,7 @@ In the diagram above, we are showing that each BGP Network object represents a T
 
 The topologic is quite similar with the [downward default model](https://projectcalico.docs.tigera.io/reference/architecture/design/l3-interconnect-fabric#the-downward-default-model) of Calico. Every TOR switch should be the default gateway of Node and each router announces all of its routes to its upstream peer (the Nodes to their ToR, the ToRs to the spine switches). Except these, things are different.
 
-In order to keep the flexibility of ip address management and make the switches carry less hybridnet network routes, hybridnet daemon always announces each Subnet with its origin prefix length, which means every spine switch will have only one route for every Subnet (no Subnet will across multiple Networks).
+In order to keep the flexibility of ip address management and make the spine switches carry less hybridnet network routes, hybridnet daemon always announces each Subnet with its origin prefix length, which means every spine switch will have only one route for every Subnet (no Subnet will across multiple Networks).
 
 At the same time, because a Node have no routing information of other Nodes, the cross-node traffic will always be forwarded by TOR. To tell TOR switches about the information of Pod ip addresses, hybrident daemon will announce every Pod ip address with a `NO_EXPORT` community (so the spine switches will not get any Pod ip route).
 
