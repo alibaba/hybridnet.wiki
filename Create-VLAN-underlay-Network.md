@@ -4,7 +4,7 @@ Look at [VLAN underlay sample](https://github.com/alibaba/hybridnet/blob/main/sa
 
 Almost like creating an overlay environment, creating an VLAN underlay container network needs at least one underlay Network object with `VLAN` mode (followed Subnet is also needed, a Network always needs at least one Subnet to provide address management information).
 
-The biggest difference between creating an Overlay Network and an Underlay Network is that we need to group Nodes in the cluster. Every Node in the same "Underlay Network" group needs to have some common networking properties, e.g., in the same VLAN, belongs to the same TOR switch.
+The biggest difference between creating an Overlay Network and an Underlay Network is that we need to group Nodes in the cluster. The Nodes in the same "Underlay Network" group need to have some common networking properties, e.g., all of them in the same VLAN, all of them belong to the same TOR switch.
 
 The general description for a group of Nodes in the same VLAN Network is: at least one NIC on every node need to be attached to the same VLAN.
 
