@@ -1,4 +1,4 @@
-To deploy a hybridnet cluster with VLAN network, you can [install hybridnet](https://github.com/alibaba/hybridnet/wiki/Getting-Stated) with default configuration firstly, then [change the default network type](https://github.com/alibaba/hybridnet/wiki/Change-default-network-type) to Underlay. 
+To deploy a hybridnet cluster with VLAN network, you can [install hybridnet](https://github.com/alibaba/hybridnet/wiki/Getting-Started) with default configuration firstly, then [change the default network type](https://github.com/alibaba/hybridnet/wiki/Change-default-network-type) to Underlay. 
 
 Look at [VLAN underlay sample](https://github.com/alibaba/hybridnet/blob/main/samples/vlan-underlay.yaml), you will get the basic configuration of creating a VLAN Network. In a word, just create a Network with a `VLAN` valued `spec.mode` field  (or empty, `VLAN` is the default mode for an Underlay-type Network). 
 
