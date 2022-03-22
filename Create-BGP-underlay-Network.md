@@ -23,7 +23,7 @@ spec:
 
 There is a topologic of hybridnet BGP Network like this:
 
->This is an image.
+>docs/images/bgp-topologic.jpeg
 
 In the diagram above, we are showing that each BGP Network object represents a TOR switch (in other words, the Nodes belongs to the switch) and every Node belongs to the same BGP Network shares one AS number. The AS number of Nodes should be different from the TOR it belongs to, but for Nodes which belong to different TOR switches, using the same AS number is fine.
 
@@ -35,5 +35,5 @@ At the same time, because a Node has no routing information of other Nodes, the 
 
 Here is another sample topologic of BGP Network (maybe more typical):
 
->There is an image
+>docs/images/bgp-topologic-sample.jpeg
 
