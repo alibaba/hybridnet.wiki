@@ -16,8 +16,8 @@ spec:
   config:
     bgpPeers:                         # Required. Only one BGP peer is supported now.
       - asn: 200                      # Required. The AS number for remote BGP peer.
-        address: 192.168.56.254       # Required. The IP address for remote BGP peer.
-        gracefulRestartSeconds: 600   # Optional.
+        address: 192.168.56.254       # Required. The IP address for remote BGP peer. Usually is an address of a TOR switch.
+        gracefulRestartSeconds: 600   # Optional. Default 300.
         password: "12345"             # Optional.
 ```
 
@@ -33,4 +33,7 @@ In order to keep the flexibility of ip address management and make the switches 
 
 At the same time, because a Node have no routing information of other Nodes, the cross-node traffic will always be forwarded by TOR. To tell TOR switches about the information of Pod ip addresses, hybrident daemon will announce every Pod ip address with a `NO_EXPORT` community (so the spine switches will not get any Pod ip route).
 
+Here is another sample topologic of BGP Network (maybe more typical):
+
+>There is an image
 
