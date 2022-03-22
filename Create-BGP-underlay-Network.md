@@ -1,4 +1,25 @@
-[BGP underlay sample](https://github.com/alibaba/hybridnet/blob/main/samples/bgp-underlay.yaml) is a basic configuration of creating a BGP Network. Mostly like [creating a VLAN Network](https://github.com/alibaba/hybridnet/wiki/Create-vlan-underlay-Network), you need to create a Network with a `BGP` valued `spec.mode` field and group Nodes by different labels (and selectors).
+[BGP underlay sample](https://github.com/alibaba/hybridnet/blob/main/samples/bgp-underlay.yaml) is a basic configuration of creating a BGP Network. Mostly like [creating a VLAN Network](https://github.com/alibaba/hybridnet/wiki/Create-vlan-underlay-Network), you need to create a Network with a `BGP` valued `spec.mode` field and group Nodes by different labels (and selectors):
+
+```yaml
+apiVersion: networking.alibaba.com/v1
+kind: Network
+metadata:
+  name: network1
+spec:
+  nodeSelector:
+    network: network1
+  type: Underlay
+  mode: BGP                     # Required.
+  netID: 100                    # Required.
+                                # For Underlay BGP network, netID refers to the AS number used by hybridnet
+                                # nodes which belongs to this network.
+  config:
+    bgpPeers:                         # Required. Only one BGP peer is supported now.
+      - asn: 200                      # Required. The AS number for remote BGP peer.
+        address: 192.168.56.254       # Required. The IP address for remote BGP peer.
+        gracefulRestartSeconds: 600   # Optional.
+        password: "12345"             # Optional.
+```
 
 There is a topologic of hybridnet BGP Network like this:
 
