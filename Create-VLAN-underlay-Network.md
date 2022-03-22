@@ -1,6 +1,27 @@
 To deploy a hybridnet cluster with VLAN network, you can [install hybridnet](https://github.com/alibaba/hybridnet/wiki/Getting-Started) with default configuration firstly, then [change the default network type](https://github.com/alibaba/hybridnet/wiki/Change-default-network-type) to Underlay. 
 
-Look at [VLAN underlay sample](https://github.com/alibaba/hybridnet/blob/main/samples/vlan-underlay.yaml), you will get the basic configuration of creating a VLAN Network. In a word, just create a Network with a `VLAN` valued `spec.mode` field  (or empty, `VLAN` is the default mode for an Underlay-type Network). 
+Look at [VLAN underlay sample](https://github.com/alibaba/hybridnet/blob/main/samples/vlan-underlay.yaml), you will get the basic configuration of creating a VLAN Network. In a word, just create a Network with a `VLAN` valued `spec.mode` field  (or empty, `VLAN` is the default mode for an Underlay-type Network):
+
+```yaml
+apiVersion: networking.alibaba.com/v1
+kind: Network
+metadata:
+  name: network1
+spec:
+  netID: 0                      # Optional.
+                                # For Underlay VLAN network, netID refers to VLAN id and can be empty.
+                                # If netID is empty, it means the subnets belong to this 
+                                # network can have any netID but not empty. 
+                                # If netID is not empty, all the subnets belong to this network
+                                # can only has an empty or the same netID. 
+                                
+  type: Underlay                # Required. Underlay or Overlay.
+  mode: VLAN                    # Optional. VLAN is the default mode for Underlay network.
+  
+  nodeSelector:                 # Required only for underlay Network.
+    network: "s1"               # Label to select target Nodes, which means every node belongs to 
+                                # this network should be patched with this label.
+```
 
 Almost like creating an overlay environment, creating an VLAN underlay container network needs at least one underlay Network object with `VLAN` mode (followed Subnet is also needed, a Network always needs at least one Subnet to provide address management information).
 
