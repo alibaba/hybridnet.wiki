@@ -21,6 +21,7 @@ spec:
 Both of the two parameter support to be passed as a string of interface name list. Hybridnet-daemon will check if every interface name in the list (from left to right) exist on node and pick the first exists one as the target network interface.
 
 If you started with [Getting Started](https://github.com/oecp/rama/wiki/Getting-Started), or you are using the [hybridnet online helm chart](https://artifacthub.io/packages/search?repo=hybridnet), use these commands to make the same configuration as above:
+
 ```shell
 # Change default network type to Underlay
 helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set initNetworkConfig.preferVlanInterfaces=eth1,ens22 --set initNetworkConfig.preferVxlanInterfaces=eth0,ens23
