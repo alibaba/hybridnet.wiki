@@ -1,0 +1,15 @@
+[BGP underlay sample](https://github.com/alibaba/hybridnet/blob/main/samples/bgp-underlay.yaml) is a basic configuration of creating a BGP Network. Mostly like [creating a VLAN Network](https://github.com/alibaba/hybridnet/wiki/Create-vlan-underlay-Network), you need to create a Network with a `BGP` valued `spec.mode` field and group Nodes by different labels (and selectors).
+
+There is a topologic of hybridnet BGP Network like this:
+
+>This is an image.
+
+In the diagram above, we are showing that each BGP Network object represents a TOR switch (in other words, the Nodes belongs to the switch) and every Node belongs to the same BGP Network shares one AS number. The AS number of Nodes should be different from the TOR it belongs to, but for Nodes which belong to different TOR switches, using the same AS number is fine.
+
+The topologic is quite similar with the [downward default model](https://projectcalico.docs.tigera.io/reference/architecture/design/l3-interconnect-fabric#the-downward-default-model) of Calico. Every TOR switch should be the default gateway of Node and each router announces all of its routes to its upstream peer (the Nodes to their ToR, the ToRs to the spine switches). Except these, things are different.
+
+In order to keep the flexibility of ip address management and make the switches carry less hybridnet network routes, hybridnet daemon always announces each Subnet with its origin prefix length, which means every spine switch will have only one route for every Subnet (no Subnet will across multiple Networks).
+
+At the same time, because a Node have no routing information of other Nodes, the cross-node traffic will always be forwarded by TOR. To tell TOR switches about the information of Pod ip addresses, hybrident daemon will announce every Pod ip address with a `NO_EXPORT` community (so the spine switches will not get any Pod ip route).
+
+
