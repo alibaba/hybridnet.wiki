@@ -31,7 +31,7 @@ The topologic is quite similar with the [downward default model](https://project
 
 In order to keep the flexibility of ip address management and make the spine switches carry less hybridnet network routes, hybridnet daemon always announces each Subnet with its origin prefix length, which means every spine switch will have only one route for every Subnet (no Subnet will across multiple Networks).
 
-At the same time, because a Node have no routing information of other Nodes, the cross-node traffic will always be forwarded by TOR. To tell TOR switches about the information of Pod ip addresses, hybrident daemon will announce every Pod ip address with a `NO_EXPORT` community (so the spine switches will not get any Pod ip route).
+At the same time, because a Node has no routing information of other Nodes, the cross-node traffic will always be forwarded by TOR. To tell TOR switches about the information of Pod ip addresses, hybrident daemon will announce every Pod ip address with a `NO_EXPORT` community (so the spine switches will not get any Pod ip route).
 
 Here is another sample topologic of BGP Network (maybe more typical):
 
