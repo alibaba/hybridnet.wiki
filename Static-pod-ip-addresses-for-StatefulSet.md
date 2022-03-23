@@ -94,3 +94,5 @@ spec:
 
 The addresses in the annotation will be consumed in order from left to right, e.g., `curl-ss-0` will have an address of `192.168.56.101`.
 
+>It should be noticed that every ip address must belongs to a Subnet and a Subnet must belongs to a Network. That means for the Pods in underlay Networks, normally, once the ip address of which is specified, it can only be scheduled between Nodes belong to the intuitively specified Network.
+
