@@ -45,7 +45,7 @@ status:
   ...
 ```
 
-For VLAN network of hybridnet, hybridnet provides a capability combines the [macvlan](https://www.cni.dev/plugins/current/main/macvlan/) and [vlan](https://github.com/containernetworking/plugins/tree/master/plugins/main/vlan) CNI plugins (none of them is actually used in hybridnet). Pod with VLAN mode send packets out though the Nodes' physical NIC directly, with or without a specific VLAN tag, always share the same MAC addresses with Nodes.
+For VLAN network of hybridnet, hybridnet provides a capability combines the [ipvlan](https://www.cni.dev/plugins/current/main/ipvlan/) and [vlan](https://github.com/containernetworking/plugins/tree/master/plugins/main/vlan) CNI plugins (none of them is actually used in hybridnet). Pod with VLAN mode send packets out though the Nodes' physical NIC directly, with or without a specific VLAN tag, always share the same MAC addresses with Nodes.
 
 Before applying a Subnet object for a VLAN Network, we need to ensure some dependencies in the underlying interconnect fabric. For example, if we want to apply a Subnet like this:
 
