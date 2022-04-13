@@ -1,8 +1,10 @@
 Using the helm chart in [Getting Started](https://github.com/oecp/rama/wiki/Getting-Started), an overlay Network will always be created. The "init" Network/Subnet object can be configured with `helm` commands such as:
 
 ```shell
-helm install hybridnet hybridnet/hybridnet -n kube-system --set initNetworkConfig.cidr=100.65.0.0/16 --set initNetworkConfig.vxlanID=100
+helm install hybridnet hybridnet/hybridnet -n kube-system --set init.cidr=100.65.0.0/16 --set init.vxlanID=100
 ```
+
+> The "init" Network/Subnet CR objects will only be applied once by `helm install`.
 
 Hybridnet use VXLAN as the only encapsulation protocol to build overlay network. Differ from Flannel, hybridnet will not allocate subnets for every node, which give a great flexibility.
 
