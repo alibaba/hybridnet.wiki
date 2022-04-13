@@ -18,7 +18,7 @@ The trick is, the traffic between an overlay container and an underlay container
 
 Use these commands to build a simplest hybridnet network environment:
 
->To install Hybridnet in an exist Kubernetes (version > 1.16) cluster, you need a Kubernetes Services Proxy implementation first, e.g., iptables/ipvs mode Kube-proxy, Cilium with `bpf.hostRouting` enabled. Because Hybridnet does not implement Kubernetes Services Proxy itself.
+>To install hybridnet in an exist Kubernetes (version > 1.16) cluster, you need a Kubernetes Services Proxy implementation first, e.g., iptables/ipvs mode Kube-proxy, Cilium with `bpf.hostRouting` enabled. Because hybridnet does not implement Kubernetes Services Proxy itself.
 
 ```bash
 # Get Repo Info
