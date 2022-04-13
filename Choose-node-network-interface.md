@@ -24,5 +24,5 @@ If you started with [Getting Started](https://github.com/oecp/rama/wiki/Getting-
 
 ```shell
 # Change default network type to Underlay
-helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set initNetworkConfig.preferVlanInterfaces=eth1,ens22 --set initNetworkConfig.preferVxlanInterfaces=eth0,ens23
+helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set daemon.preferVlanInterfaces=eth1,ens22 --set daemon.preferVxlanInterfaces=eth0,ens23
 ```
