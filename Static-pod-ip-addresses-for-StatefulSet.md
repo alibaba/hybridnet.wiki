@@ -22,7 +22,7 @@ If you started with [Getting Started](https://github.com/oecp/rama/wiki/Getting-
 
 ```shell
 # Change default network type to Underlay
-helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set advancedSettings.defualtIPRetain=false
+helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set defualtIPRetain=false
 ```
 
 Using a special annotation of `"networking.alibaba.com/ip-retain"` in the StatefulSet Pod template, we can change the behavior of a specific StatefulSet too, which has a higher priority than the global default behavior.
