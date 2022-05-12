@@ -4,5 +4,5 @@ Hybridnet is a CNI plugin which provides networking environment where overlay an
 
 ### Choose a language to explore
 
-- [中文](https://github.com/oecp/rama/wiki/Home(中文))
+- [简体中文](https://github.com/oecp/rama/wiki/Home(简体中文))
 - [English](https://github.com/oecp/rama/wiki/Home(English))
