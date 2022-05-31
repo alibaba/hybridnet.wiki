@@ -6,3 +6,10 @@ Hybridnet is a CNI plugin which provides networking environment where overlay an
 
 - [简体中文](https://github.com/oecp/rama/wiki/Home(简体中文))
 - [English](https://github.com/oecp/rama/wiki/Home(English))
+
+### Version & appVersion of helm charts
+
+|  version   | appVersion  |
+|  ----  | ----  |
+| 0.1.\*, 0.2.\*  | 0.4.\* |
+| 0.3.\*  | 0.5.\* |
