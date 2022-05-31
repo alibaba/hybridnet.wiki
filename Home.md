@@ -8,7 +8,7 @@ Hybridnet is a CNI plugin which provides networking environment where overlay an
 - [English](https://github.com/oecp/rama/wiki/Home(English))
 
 ### Chart version & image version
-Both of hybridnet charts and images have independent version numbers (the same format of *major.minor.patch*). The relationship of hybridnet's chart version and image version is:
+Both of hybridnet charts and images have independent version numbers (the same format of *major.minor.patch*). The relationship of hybridnet's chart versions and image versions is:
 
 |  version   | appVersion  |
 |  ----  | ----  |
