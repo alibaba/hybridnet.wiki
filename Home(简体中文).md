@@ -1,6 +1,6 @@
 ### 导航
 
-- [Getting Started](https://github.com/oecp/rama/wiki/Getting-Started)
+- [一键部署](https://github.com/oecp/rama/wiki/一键部署)
 - Basic Configuration
     * [Create VXLAN overlay Network](https://github.com/oecp/rama/wiki/Create-VXLAN-overlay-Network)
     * [Create VLAN underlay Network](https://github.com/oecp/rama/wiki/Create-VLAN-underlay-Network)
