@@ -36,8 +36,14 @@ spec:
 VLAN 类型的容器网络流量具有如下性质：
 1. 相同 Subnet 中的 Pod 跨节点通信时，会在两 Pod 所在节点之间直接通过二层交换通信（不经过外部网关路由）
 2. 不同 Subnet 之间的 Pod 通信或者 Pod 访问集群外部地址时会通过 `spec.range.gateway` 表示的外部网关设备进行路由
-3. Pod 所在的 Network/Subnet 一定存在一个不为空的 `spec.netID` 字段，Pod 发送出节点的流量会带有跟该字段相同值的 VLAN tag
+3. Pod 所在的 Network/Subnet 一定存在一个不为空的 `spec.netID` 字段。当该字段不为 0 时，Pod 发送出节点网卡的流量会带有跟该字段相同值的 VLAN tag；当 `spec.netID` 为 0 时，Pod 发送出节点网卡的流量不会额外添加 VLAN tag
 4. 跨节点报文的 MAC 源/目标地址只会是节点网卡的 MAC 地址
+
+VLAN 网络的 Pod 在创建时，hybridnet 会做一些基本的网络环境检查，主要包括
+1. 检查底层网络环境中是否有其他设备在使用跟 Pod 相同的 IP 地址
+2. 检查 Subnet 的 gateway 地址是否二层可达
+
+如果检查失败，Pod 会保持 `ContainerCreating` 状态，通过 `kubectl describe` 命令可以查看对应信息
 
 
 
