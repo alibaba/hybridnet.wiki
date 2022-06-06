@@ -1,4 +1,4 @@
-通过添加 Underlay 网络配置以及设置集群默认网络类型为 `Underlay`，我们可以将一个 Overlay 的集群转变为一个 Underlay 的集群来使用。
+通过添加 Underlay 网络配置以及设置集群默认网络类型为 `Underlay`，我们可以将一个 Overlay 的集群转变为一个 Underlay 的集群来使用
 
 相对于 Overlay 的配置，Underlay 的配置往往跟环境强相关，并且需要花费一些精力将底层网络环境信息转化为网络插件部署的参数，这也是我们推荐用 Overlay 方式一键拉起集群的原因
 
