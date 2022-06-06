@@ -36,7 +36,7 @@ spec:
 VLAN 类型的容器网络流量具有如下性质：
 1. 相同 Subnet 中的 Pod 跨节点通信时，会在两 Pod 所在节点之间直接通过二层交换通信（不经过外部网关路由）
 2. 不同 Subnet 之间的 Pod 通信或者 Pod 访问集群外部地址时会通过 `spec.range.gateway` 表示的外部网关设备进行路由
-3. Pod 所在的 Network/Subnet 一定存在一个不为空的 `spec.netID` 字段，Pod 发送出节点的流量会带有跟该字段相同的 VLAN tag
+3. Pod 所在的 Network/Subnet 一定存在一个不为空的 `spec.netID` 字段，Pod 发送出节点的流量会带有跟该字段相同值的 VLAN tag
 4. 跨节点报文的 MAC 源/目标地址只会是节点网卡的 MAC 地址
 
 
