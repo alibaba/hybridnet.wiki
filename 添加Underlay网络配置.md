@@ -12,15 +12,27 @@ Hybridnet 会通过监听 **Network**、**Subnet** 两种 CR 对象来获取底�
 
 > Overlay Network 的 nodeSelector 必须为空，作为一种特殊的 Network type，其调度域对应集群内所有节点，一个集群只能有一个 Overlay Network
 
-一旦节点跟对应 Network 完成匹配，Network 对象
+一旦节点跟对应 Network 完成匹配，Network 对象的 `status.nodeList` 会被更新成对应完成匹配的 Node 列表
+
+```yaml
+apiVersion: networking.alibaba.com/v1
+kind: Network
+...
+status:
+  ...
+  nodeList:                                           # Selected nodes.
+  - network-test00002
+  - network-test00003
+  ...
+```
+
+Underlay Network 作为对接用户基础网络设施的容器网络类型，可以以不同的 `mode` 创建，[VLAN](https://github.com/oecp/rama/wiki/VLAN网络) 和 [BGP](https://github.com/oecp/rama/wiki/BGP网络)
+
+> 目前还不支持一个节点属于多个 Underlay Network
 
 ### Subnet 对象 ###
 
 每个 Subnet 表示一个调度域内节点可用的网段资源，必须属于并且只能属于一个 Network
 
 > 一个 Network 只有在其附属的 Subnet 全部被删除之后才能被删除，同理，一个 Subnet 只有在其中没有任何 IP 地址在被使用时才能被删除
-
-Underlay Network 作为对接用户基础网络设施的容器网络类型，可以以不同的 `mode` 创建，[VLAN](https://github.com/oecp/rama/wiki/VLAN网络) 和 [BGP](https://github.com/oecp/rama/wiki/BGP网络)
-
-> 目前还不支持一个节点属于多个 Underlay Network
 
