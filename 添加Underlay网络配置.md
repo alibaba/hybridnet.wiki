@@ -14,3 +14,5 @@ Hybridnet 会通过监听 `Network`、`Subnet` 两种 CR 对象来获取底层�
 
 Underlay Network 作为对接用户基础网络设施的容器网络类型，可以以不同的 `mode` 创建，[VLAN](https://github.com/oecp/rama/wiki/创建VLAN网络) 和 [BGP](https://github.com/oecp/rama/wiki/创建BGP网络)
 
+> 目前还不支持一个节点属于多个 Underlay Network
+
