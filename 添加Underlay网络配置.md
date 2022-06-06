@@ -12,7 +12,7 @@ Hybridnet 会通过监听 **Network**、**Subnet** 两种 CR 对象来获取底�
 > 
 > 如果需要进行节点扩容操作，需要为 Underlay Network 的新节点添加对应的 label
 
-一旦节点跟对应 Network 完成匹配，Network 对象的 `status.nodeList` 会被更新成对应完成匹配的 Node 列表
+一旦节点跟对应 Network 完成匹配，Network 对象的 `status.nodeList` 会被更新成 hybridnet 识别到的 Node 列表
 
 ```yaml
 apiVersion: networking.alibaba.com/v1
