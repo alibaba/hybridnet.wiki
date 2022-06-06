@@ -28,7 +28,7 @@ status:
 
 Underlay Network 作为对接用户基础网络设施的容器网络类型，可以以不同的 `mode` 创建，[VLAN](https://github.com/oecp/rama/wiki/VLAN网络) 和 [BGP](https://github.com/oecp/rama/wiki/BGP网络)
 
-> 目前还不支持一个节点属于多个 Underlay Network，但是支持一个节点属于多个不同 type 的 Network
+> 目前还不支持一个节点属于多个 Underlay Network，但是支持一个节点属于多个不同 type（比如 Overlay、Underlay）的 Network
 
 ### Subnet 对象 ###
 
