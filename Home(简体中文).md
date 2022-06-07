@@ -1,10 +1,18 @@
 ### 导航
 
 - 安装部署
-    * [一键安装](https://github.com/oecp/rama/wiki/一键安装)
-    * [添加 Underlay 网络配置](https://github.com/oecp/rama/wiki/网络配置)
-    * [设置默认网络类型](https://github.com/oecp/rama/wiki/设置默认网络类型)
-    * [选择主机网卡](https://github.com/oecp/rama/wiki/选择主机网卡)
+    * [一键安装](https://github.com/alibaba/hybridnet/wiki/一键安装)
+    * [添加 Underlay 网络配置](https://github.com/alibaba/hybridnet/wiki/网络配置)
+    * [设置默认网络类型](https://github.com/alibaba/hybridnet/wiki/设置默认网络类型)
+    * [选择主机网卡](https://github.com/alibaba/hybridnet/wiki/选择主机网卡)
+- 运维
+    * [基本运维](https://github.com/alibaba/hybridnet/wiki/网络配置#subnet-对象)，包括
+      * 网段扩容
+      * 节点扩容
+- 网络链路类型
+    * [VXLAN](https://github.com/alibaba/hybridnet/wiki/VXLAN-网络)
+    * [VLAN](https://github.com/alibaba/hybridnet/wiki/VLAN-网络)
+    * [BGP](https://github.com/alibaba/hybridnet/wiki/BGP-网络)
 
 ### 下载
 
