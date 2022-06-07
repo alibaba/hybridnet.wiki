@@ -6,7 +6,7 @@
     * [设置默认网络类型](https://github.com/alibaba/hybridnet/wiki/设置默认网络类型)
     * [选择主机网卡](https://github.com/alibaba/hybridnet/wiki/选择主机网卡)
 - 运维
-    * [基本运维](https://github.com/alibaba/hybridnet/wiki/网络配置#subnet-对象)，包括
+    * [基本运维](https://github.com/alibaba/hybridnet/wiki/网络配置#subnet-对象)
       * 网段扩容
       * 节点扩容
 - 网络链路类型
