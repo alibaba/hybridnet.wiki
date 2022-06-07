@@ -35,4 +35,4 @@ spec:
 1. ToR 交换机上关于容器网络的路由条目数量 = ToR 交换机下所有 Pod 数目的总和 + ToR 交换机范围内所有 Subnet 的数目
 2. Spine 交换机上关于容器网络的路由条目数量 = Spine 交换机范围内所有 Subnet 的数目
 
-相对于 calico 的 [downward default model](https://projectcalico.docs.tigera.io/reference/architecture/design/l3-interconnect-fabric#the-downward-default-model) 模式，hybridnet 不需要依赖对每个节点的“容器网络地址段预分配逻辑”就能达到严格的“路由信息聚合”效果，能够充分保障 Spine 交换机的稳定性，避免大规模场景下容器网络路由条目过多影响核心网络稳定性的风险，同时，也提供了灵活的 IP 分配能力，在 BGP 模式下兼容了调度域内固定 IP 的能力
+相较于 calico 的 [downward default model](https://projectcalico.docs.tigera.io/reference/architecture/design/l3-interconnect-fabric#the-downward-default-model) 模式，hybridnet 不需要依赖对每个节点的“容器网络地址段预分配逻辑”就能达到严格的“路由信息聚合”效果，能够充分保障 Spine 交换机的稳定性，避免大规模场景下因为容器网络路由条目过多影响核心网络稳定性的风险，同时，也提供了最大程度灵活的 IP 分配功能，在 BGP 模式下兼容了”调度域内固定 IP”的能力
