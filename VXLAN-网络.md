@@ -1,6 +1,6 @@
 通过创建如下 Network 对象可以生成一个 VXLAN 容器网络
 
-```
+```yaml
 apiVersion: networking.alibaba.com/v1
 kind: Network
 metadata:
