@@ -7,6 +7,5 @@ metadata:
   name: global-bgp
 spec:
   type: GlobalBGP
-  mode: GlobalBGP          # 可选，type 为 GlobalBGP 的 Network 只有 GlobalBGP mode
 ```
 
