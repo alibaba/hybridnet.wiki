@@ -17,7 +17,7 @@ spec:
 
 在创建了 Network 对象之后，我们需要创建至少一个 Subnet 对象，Pod 才能在这个调度域中创建，需要注意的是 VLAN Subnet 与其所属的 Network 之间的 `spec.netID` 字段存在一定的约束关系。如果 Network 的 `spec.netID` 为空，Subnet 的 `spec.netID` 一定不能为空；如果 Network 的 `spec.netID` 不为空，Subnet 的 `spec.netID` 只能为空或者与 Network 的值相同
 
-```
+```yaml
 apiVersion: networking.alibaba.com/v1
 kind: Subnet
 metadata:
