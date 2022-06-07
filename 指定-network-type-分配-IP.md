@@ -1,4 +1,4 @@
-任意 Pod 可以通过添加 `networking.alibaba.com/network-type=<network type>` 的 annotation 指定其要被分配到哪种 `type` 的 Network，`<network type>` 目前可以为 `Overlay/Underlay/GlobalBGP`
+任意 Pod 可以通过添加 `networking.alibaba.com/network-type=<network type>` 的 annotation 指定其要被分配到哪种 `type` 的 Network，`<network type>` 目前可以为 `Overlay`/`Underlay`/`GlobalBGP`
 
 > 如果是 workload，需要将 annotation 加在 Pod template 里
 
