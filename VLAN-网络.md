@@ -8,7 +8,7 @@ metadata:
 spec:
   netID: 0
   type: Underlay                 # type 需要为 Underlay
-  mode: VLAN                     # mode 需要为 VLAN
+  mode: VLAN                     # mode 可以不填，Underlay type Network 的 mode 默认为 VLAN
   nodeSelector:
     network: "s1"
 ```
