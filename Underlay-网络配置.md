@@ -8,11 +8,9 @@ Hybridnet 会通过监听 **Network**、**Subnet** 两种 CR 对象来获取底�
 
 每个 Network 通过 `spec.nodeSelector` 字段和节点（Node）相关联，它代表了一组具有相同网络性质（比如，处于相同 VLAN 环境、属于同一网关、属于相同二层网络）的节点，我们称之为“调度域”。一个调度域具有这样的性质：一个带有特定地址的 Pod 如果能被部署到调度域内的某一节点，那么带有相同地址的 Pod 应该能被调度到同一调度域内的其他任意节点
 
-> Overlay Network 的 nodeSelector 必须为空，作为一种特殊的 Network type，其调度域对应集群内所有节点，一个集群只能有一个 Overlay Network
-> 
-> 如果需要进行节点扩容操作，需要为 Underlay Network 的新节点添加对应的 label
+Overlay Network 的 nodeSelector 必须为空，作为一种特殊的 Network type，其调度域对应集群内所有节点，一个集群只能有一个 Overlay Network
 
-Network 对象的 `status.nodeList` 字段表示了实际对应的节点列表
+如果需要进行节点扩容操作，需要为 Underlay Network 的新节点添加对应的 label，Network 对象的 `status.nodeList` 字段表示了实际对应的节点列表
 
 ```yaml
 apiVersion: networking.alibaba.com/v1
