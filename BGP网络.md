@@ -31,8 +31,12 @@ spec:
 1. 对于每个本节点存在的 Pod 地址，hybridnet BGP server 会宣告一条路由信息，路由信息中的下一跳地址为本节点地址，目标网段为 `/32`（或者 `/128`，如果是 ipv6）类型的网段，并且路由信息携带 `NO_EXPORT` 的社区属性
 2. 对于每个本调度域内的 Subnet 网段，hybridnet BGP server 会宣告一条路由信息，路由信息中的下一跳地址为本节点地址
 
-通过这样的行为，ToR 交换机与 Spine 交换机上关于容器网络的路由条目数量可以简单描述为
+通过这样的行为，ToR 交换机与 Spine 交换机上关于容器网络的路由条目数量关系可以简单描述为
 1. ToR 交换机上关于容器网络的路由条目数量 = ToR 交换机下所有 Pod 数目的总和 + ToR 交换机范围内所有 Subnet 的数目
 2. Spine 交换机上关于容器网络的路由条目数量 = Spine 交换机范围内所有 Subnet 的数目
 
 相较于 calico 的 [downward default model](https://projectcalico.docs.tigera.io/reference/architecture/design/l3-interconnect-fabric#the-downward-default-model) 模式，hybridnet 不需要依赖对每个节点的“容器网络地址段预分配逻辑”就能达到严格的“路由信息聚合”效果，能够充分保障 Spine 交换机的稳定性，避免大规模场景下因为容器网络路由条目过多影响核心网络稳定性的风险，同时，也提供了最大程度灵活的 IP 分配功能，在 BGP 模式下兼容了”调度域内固定 IP”的能力
+
+当然，在不同 ToR 交换机下的节点也可以使用相同的 AS 号，目前来讲应该是更通用的拓扑，如图
+
+![bgp-topologic-sample](https://github.com/alibaba/hybridnet/blob/main/docs/images/bgp-topologic-sample.jpeg)
