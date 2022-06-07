@@ -10,7 +10,7 @@
     * 节点扩容
 - 地址管理
     * [StatefulSet 固定 IP](https://github.com/alibaba/hybridnet/wiki/StatefulSet-固定-IP)
-    * [指定 Network/Subnet](https://github.com/alibaba/hybridnet/wiki/指定-Network\/Subnet)
+    * [指定 Network&Subnet](https://github.com/alibaba/hybridnet/wiki/指定-Network&Subnet)
 - IPv6&双栈
     * [开启双栈支持](https://github.com/alibaba/hybridnet/wiki/开启双栈支持)
     * [创建 IPv6 网段](https://github.com/alibaba/hybridnet/wiki/网络配置#subnet-对象)
