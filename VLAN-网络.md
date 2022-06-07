@@ -47,5 +47,6 @@ VLAN 网络的 Pod 在创建时，hybridnet 会做一些基本的网络环境检
 
 如果检查失败，Pod 会保持 `ContainerCreating` 状态，通过 `kubectl describe` 命令可以查看对应信息
 
+VLAN 网络的数据平面与 hybridnet 控制逻辑解藕，也就是说，就算 hybridnet 组件的 Pod 全部被删除也不影响存量的 VLAN Pod 的网络通信
 
 
