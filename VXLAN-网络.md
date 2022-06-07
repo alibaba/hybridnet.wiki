@@ -10,7 +10,7 @@ spec:
                                 # For Overlay type, netID refers to the tunnel id which used by vxlan
                                 
   type: Overlay                 # 需要是 Overlay
-  mode: VXLAN                   # 可选，不填默认也是 VXLAN
+  mode: VXLAN                   # 可选，Overlay type Network 的 mode 不填默认也是 VXLAN
 ```
 
 > 通过 [一键安装](https://github.com/oecp/rama/wiki/一键安装) 会自动创建 Overlay 的 Network 和 Subnet
