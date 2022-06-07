@@ -12,7 +12,7 @@ Underlay Network 作为对接用户基础网络设施的容器网络类型，同
 
 > 目前还不支持一个节点属于多个 Underlay Network，但是支持一个节点属于多个不同 type（比如 Overlay、Underlay）的 Network
 
-Overlay Network 的 nodeSelector 必须为空，作为一种特殊的 Network type，其调度域对应集群内所有节点，一个集群最多只能有一个 Overlay Network，目前只支持创建 `mode` 为 [VXLAN](https://github.com/oecp/rama/wiki/VXLAN-网络) 的 Overlay Network
+Overlay Network 的 nodeSelector *必须为空*，作为一种特殊的 Network type，其调度域对应集群内所有节点，一个集群最多只能有一个 Overlay Network，目前只支持创建 `mode` 为 [VXLAN](https://github.com/oecp/rama/wiki/VXLAN-网络) 的 Overlay Network
 
 如果需要进行节点扩容操作，需要为 Underlay Network 的新节点添加对应的 label，Network 对象的 `status.nodeList` 字段表示了实际对应的节点列表
 
