@@ -29,7 +29,7 @@ spec:
 
 因为节点的默认路由即为 ToR 交换机的地址，节点上的 hybridnet BGP server 不会学习来自远端 BGP server 的路由宣告，只会单方面向远端宣告两种路由信息：
 1. 对于每个本节点存在的 Pod 地址，hybridnet BGP server 会宣告一条路由信息，路由信息中的下一跳地址为本节点地址，目标网段为 `/32`（或者 `/128`，如果是 ipv6）类型的网段，并且路由信息携带 `NO_EXPORT` 的社区属性
-2. 对于每个本调度域内的 Subnet 网段，hybridnet BGP server 会宣告一条路由信息，路由信息中的下一跳地址为本节点地址
+2. 对于每个本调度域内的 Subnet 网段，hybridnet BGP server 会宣告一条路由信息，路由信息中的下一跳地址为本节点地址，目标网段为网段的 CIDR
 
 通过这样的行为，ToR 交换机与 Spine 交换机上关于容器网络的路由条目数量关系可以简单描述为
 1. ToR 交换机上关于容器网络的路由条目数量 = ToR 交换机下所有 Pod 数目的总和 + ToR 交换机范围内所有 Subnet 的数目
