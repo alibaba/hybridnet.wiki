@@ -15,4 +15,4 @@ GlobalBGP Network 会有自己的 Subnet，与其对应的 [BGP Network](https:/
 
 因此，每个 GlobalBGP 的 Pod IP 可以在集群内所有属于 BGP Network 的节点上漂移。如果一个节点属于 BGP Network，并且节点上存在 GlobalBGP 的 Pod（IP 地址），则这个节点所属的 BGP Network 在对应的 GlobalBGP Pod IP 被释放之前无法被删除
 
-跟 [BGP Network](https://github.com/oecp/rama/wiki/BGP-网络) 不同，由于 GlobalBGP Network 对于路由信息的聚合不提供任何的保证，并不推荐用来进行大规模部署，因为在大规模场景下零散的路由规则（跟 Pod 数目成正比）很有可能会对整个基础网络环境产生影响。但 GlobalBGP Network 可以做为 BGP Network 的扩展能力有限度地使用，以基于 BGP 网络协议的动态行为提供集群维度的 Pod IP 漂移能力
+跟 [BGP Network](https://github.com/oecp/rama/wiki/BGP-网络) 不同，由于 GlobalBGP Network 对于路由信息的聚合不提供任何的保证，并不推荐用来进行大规模部署，因为在大规模场景下零散的路由规则（跟 Pod 数目成正比）很有可能会对整个基础网络环境产生影响。但 GlobalBGP Network 可以做为 BGP Network 的扩展能力有限度地使用，以基于 BGP 网络协议的动态行为提供集群维度的 Pod IP 漂移能力（结合 [指定 network type 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-network-type-分配-IP) 的能力）
