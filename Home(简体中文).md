@@ -10,6 +10,7 @@
     * 节点扩容
 - 双栈
     * [开启双栈支持](https://github.com/alibaba/hybridnet/wiki/开启双栈支持)
+    * [创建 IPv6 网段](https://github.com/alibaba/hybridnet/wiki/网络配置#subnet-对象)
 - 网络链路类型
     * [VXLAN](https://github.com/alibaba/hybridnet/wiki/VXLAN-网络)
     * [VLAN](https://github.com/alibaba/hybridnet/wiki/VLAN-网络)
