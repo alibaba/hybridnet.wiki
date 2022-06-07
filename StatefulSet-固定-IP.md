@@ -30,7 +30,7 @@ spec:
         image: tutum/curl:alpine
 ```
 
-如果要关闭全局的 “StatefulSet 固定 IP” 设置，可以通过
+如果要关闭全局的 “StatefulSet 固定 IP” 行为，可以通过
 
 ```
 helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set defaultIPRetain=false
