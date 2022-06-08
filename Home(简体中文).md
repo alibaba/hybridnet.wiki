@@ -5,9 +5,9 @@
     * [添加 Underlay 网络配置](https://github.com/alibaba/hybridnet/wiki/网络配置)
     * [设置默认网络类型](https://github.com/alibaba/hybridnet/wiki/设置默认网络类型)
     * [选择主机网卡](https://github.com/alibaba/hybridnet/wiki/选择主机网卡)
-- [基本运维](https://github.com/alibaba/hybridnet/wiki/网络配置)
-    * 容器地址资源扩容
-    * 节点扩容
+- 基本运维
+    * [容器地址资源扩容、集群节点扩容](https://github.com/alibaba/hybridnet/wiki/网络配置)
+    * [获取集群信息](https://github.com/alibaba/hybridnet/wiki/获取集群信息)
 - 地址管理
     * [StatefulSet 固定 IP](https://github.com/alibaba/hybridnet/wiki/StatefulSet-固定-IP)
     * [指定 Network 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-Network-分配-IP)
