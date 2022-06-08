@@ -23,6 +23,8 @@
     * [VLAN](https://github.com/alibaba/hybridnet/wiki/VLAN-网络)
     * [BGP](https://github.com/alibaba/hybridnet/wiki/BGP-网络)
     * [GlobalBGP](https://github.com/alibaba/hybridnet/wiki/GlobalBGP-网络)
+- [版本升级](https://github.com/alibaba/hybridnet/wiki/版本升级)
+
 
 ### 下载
 
