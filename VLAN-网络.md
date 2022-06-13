@@ -49,4 +49,4 @@ VLAN 网络的 Pod 在创建时，hybridnet 会做一些基本的网络环境检
 
 VLAN 网络的数据平面与 hybridnet 控制逻辑解藕，也就是说，就算 hybridnet 组件的 Pod 全部被删除也不影响存量的 VLAN Pod 的网络通信
 
-
+> hybridnet VLAN 模式的网络是使用 Policy Routing + neigh proxy 实现的 “伪二层网络”，实际上每个容器属于独立的广播域，并不共享一个广播域，所以也不存在一个对外部网络直接打通的广播域
