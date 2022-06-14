@@ -9,7 +9,7 @@
     * [容器地址资源扩容、集群节点扩容](https://github.com/alibaba/hybridnet/wiki/网络配置)
     * [获取集群信息](https://github.com/alibaba/hybridnet/wiki/获取集群信息)
 - 地址管理
-    * [StatefulSet 固定 IP](https://github.com/alibaba/hybridnet/wiki/StatefulSet-固定-IP)
+    * [StatefulSet IP 保持](https://github.com/alibaba/hybridnet/wiki/StatefulSet-IP-保持)
     * [指定 Network 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-Network-分配-IP)
     * [指定 Subnet 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-Subnet-分配-IP)
     * [指定 network type 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-network-type-分配-IP)
