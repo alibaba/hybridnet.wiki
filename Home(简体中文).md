@@ -24,7 +24,7 @@
     * [BGP](https://github.com/alibaba/hybridnet/wiki/BGP-网络)
     * [GlobalBGP](https://github.com/alibaba/hybridnet/wiki/GlobalBGP-网络)
 - [版本升级](https://github.com/alibaba/hybridnet/wiki/版本升级)
-- [删除以及重装](https://github.com/alibaba/hybridnet/wiki/删除以及重装)
+- [卸载hybridnet](https://github.com/alibaba/hybridnet/wiki/卸载hybridnet)
 
 
 ### 下载
