@@ -1,1 +1,1 @@
-Hybridnet 本身并没有实现 NetworkPolicy 的相关功能，而是通过内置开源的 calico/felix 组件实现对应能力，felix 组件版本为 v3.20.2
+Hybridnet 本身并没有实现 NetworkPolicy 的相关功能，而是通过内置开源的 calico/felix 组件实现对应能力，felix 组件版本为 `v3.20.2`
