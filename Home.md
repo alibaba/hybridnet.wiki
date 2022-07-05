@@ -14,3 +14,4 @@ Both of hybridnet charts and images have independent version numbers (the same f
 |  ----  | ----  |
 | 0.1.\*, 0.2.\*  | 0.4.\* |
 | 0.3.\*  | 0.5.\* |
+| 0.4.\*  | 0.6.\* |
