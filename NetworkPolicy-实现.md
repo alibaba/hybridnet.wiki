@@ -1,0 +1,1 @@
+Hybridnet 本身并没有实现 NetworkPolicy 的相关功能，而是通过内置 Calico 的 felix 组件实现对应能力
