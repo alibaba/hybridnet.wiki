@@ -1,4 +1,4 @@
-任意 Pod 可以通过添加 `networking.alibaba.com/ip-family=<ip family>` 的 annotation 指定其要被分配到哪个 Network，`<ip family>` 可以为 `IPv4`/`IPv6`/`DualStack`
+任意 Pod 可以通过添加 `networking.alibaba.com/ip-family=<ip family>` 的 annotation 指定其要被分配哪种类型的地址，`<ip family>` 可以为 `IPv4`/`IPv6`/`DualStack`
 
 > 如果是 workload，需要将 annotation 加在 Pod template 里
 
