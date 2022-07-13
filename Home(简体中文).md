@@ -10,6 +10,7 @@
     * [获取集群信息](https://github.com/alibaba/hybridnet/wiki/获取集群信息)
 - 地址管理
     * [StatefulSet IP 保持](https://github.com/alibaba/hybridnet/wiki/StatefulSet-IP-保持)
+    * [Kubevirt VM IP 保持](https://github.com/alibaba/hybridnet/wiki/Kubevirt-VM-IP-保持)
     * [指定 Network 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-Network-分配-IP)
     * [指定 Subnet 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-Subnet-分配-IP)
     * [指定 network type 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-network-type-分配-IP)
