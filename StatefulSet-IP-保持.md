@@ -33,5 +33,5 @@ spec:
 如果要关闭全局的 “StatefulSet IP 保持” 行为，可以通过
 
 ```
-helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set defaultIPRetain=false
+helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set defaultIPRetain=false --reuse-values
 ```
