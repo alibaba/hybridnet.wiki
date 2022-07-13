@@ -16,7 +16,7 @@ If you started with [Getting Started](https://github.com/oecp/rama/wiki/Getting-
 
 ```shell
 # Change default network type to Underlay
-helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set defualtNetworkType=Underlay
+helm upgrade hybridnet hybridnet/hybridnet -n kube-system --set defaultNetworkType=Underlay
 ```
 
 Changing default network type is a runtime capability, it only effects the Pods which are created after the change.
