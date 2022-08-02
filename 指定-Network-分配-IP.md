@@ -1,4 +1,4 @@
-任意 Pod 可以通过添加 `networking.alibaba.com/specified-network=<network name>` 的 annotation 指定其要被分配到哪个 Network，`<network name>` 为目标 Network 的名字
+任意 Pod 可以通过添加 `networking.alibaba.com/specified-network=<network name>` 的 annotation 指定其要被分配到哪个网络域（Network），`<network name>` 为目标 Network 的名字
 
 > 如果是 workload，需要将 annotation 加在 Pod template 里
 
