@@ -13,9 +13,9 @@ spec:
     network: "s1"
 ```
 
-在同一 VLAN 调度域下的节点通常需要：每个节点上至少要有一张网卡接入到了相同的二层网络并且节点之间可以通过该二层网络直接通信
+在同一 VLAN 网络域下的节点通常需要：每个节点上至少要有一张网卡接入到了相同的二层网络并且节点之间可以通过该二层网络直接通信
 
-在创建了 Network 对象之后，我们需要创建至少一个 Subnet 对象，Pod 才能在这个调度域中创建，需要注意的是 VLAN Subnet 与其所属的 Network 之间的 `spec.netID` 字段存在一定的约束关系。如果 Network 的 `spec.netID` 为空，Subnet 的 `spec.netID` 一定不能为空；如果 Network 的 `spec.netID` 不为空，Subnet 的 `spec.netID` 只能为空或者与 Network 的值相同
+在创建了 Network 对象之后，我们需要创建至少一个 Subnet 对象，Pod 才能在这个网络域中创建，需要注意的是 VLAN Subnet 与其所属的 Network 之间的 `spec.netID` 字段存在一定的约束关系。如果 Network 的 `spec.netID` 为空，Subnet 的 `spec.netID` 一定不能为空；如果 Network 的 `spec.netID` 不为空，Subnet 的 `spec.netID` 只能为空或者与 Network 的值相同
 
 ```yaml
 apiVersion: networking.alibaba.com/v1
@@ -31,7 +31,7 @@ spec:
     gateway: "192.168.56.1"     # 外部网关地址
 ```
 
-每个位于 VLAN 调度域中的 Subnet 都对应了节点二层网络中的实际网段，也就是说用户需要预先做好对该网段的环境配置（一般来讲都是配置交换机，如果是虚拟机的话，也有可能是修改 IaaS 层相关设置），比如“放行对应 VLAN 的流量”、“添加对应网段的路由规则”等等
+每个位于 VLAN 网络域中的 Subnet 都对应了节点二层网络中的实际网段，也就是说用户需要预先做好对该网段的环境配置（一般来讲都是配置交换机，如果是虚拟机的话，也有可能是修改 IaaS 层相关设置），比如“放行对应 VLAN 的流量”、“添加对应网段的路由规则”等等
 
 VLAN 类型的容器网络流量具有如下性质：
 1. 相同 Subnet 中的 Pod 跨节点通信时，会在两 Pod 所在节点之间直接通过二层交换通信（不经过外部网关路由）
