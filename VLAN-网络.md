@@ -15,7 +15,7 @@ spec:
 
 在同一 VLAN 网络域下的节点通常需要：每个节点上至少要有一张网卡接入到了相同的二层网络并且节点之间可以通过该二层网络直接通信
 
-在创建了 Network 对象之后，我们需要创建至少一个 Subnet 对象，Pod 才能在这个网络域中创建，需要注意的是 VLAN Subnet 与其所属的 Network 之间的 `spec.netID` 字段存在一定的约束关系。如果 Network 的 `spec.netID` 为空，Subnet 的 `spec.netID` 一定不能为空；如果 Network 的 `spec.netID` 不为空，Subnet 的 `spec.netID` 只能为空或者与 Network 的值相同。当 Subnet 的 `spec.netID` 为空时，会默认自动继承 Network 的 `spec.netID`。只有当 Subnet 的实际 netID 不为 0 时，hybridnet 才会为容器网络额外创建 VLAN tag 等于 netID 的 vlan 子设备；如果 Subnet 的实际 netID 为 0，容器网络和宿主机网络使用同一个 VLAN
+在创建了 Network 对象之后，我们需要创建至少一个 Subnet 对象，Pod 才能在这个网络域中创建，需要注意的是 VLAN Subnet 与其所属的 Network 之间的 `spec.netID` 字段存在一定的约束关系。如果 Network 的 `spec.netID` 为空，Subnet 的 `spec.netID` 一定不能为空；如果 Network 的 `spec.netID` 不为空，Subnet 的 `spec.netID` 只能为空或者与 Network 的值相同。当 Subnet 的 `spec.netID` 为空时，会默认自动继承 Network 的 `spec.netID`。只有当 Subnet 的实际 `netID` 不为 0 时，hybridnet 才会为容器网络额外创建 VLAN tag 等于 `netID` 的 vlan 子设备；如果 Subnet 的实际 `netID` 为 0，容器网络和宿主机网络使用同一个 VLAN
 
 ```yaml
 apiVersion: networking.alibaba.com/v1
