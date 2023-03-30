@@ -41,9 +41,9 @@ spec:
 
 ![bgp-topologic-sample](https://github.com/alibaba/hybridnet/blob/main/docs/images/bgp-topologic-sample.jpeg)
 
-#### 跟外部 RR 建立 BGP 连接
+#### 跟外部其他 BGP server 建立 BGP 连接
 
-基于本文一开始的 Network 对象，如果需要节点上的 hybridnet-daemon pod 除了跟 ToR（192.168.56.254）建立 BGP 连接，同时还与另一个 RR（1.1.1.1） 建立 BGP 连接的话，可以将配置修改如下：
+这里基于本文一开始的 Network 对象举例。如果需要节点上的 hybridnet-daemon pod 除了跟 ToR（192.168.56.254）建立 EBGP 连接，同时还与另一个 RR（1.1.1.1） 建立 IBGP 连接的话，可以将配置修改如下：
 
 ```yaml
 apiVersion: networking.alibaba.com/v1
@@ -73,5 +73,7 @@ spec:
 ```
 
 这里添加了一个 `1.1.1.1` 的 BGP peer，并且将 `doesNotRouteTraffic` 设置为了 true，表示不使用该 peer 的 address 作为容器网络的下一跳地址。同时将 `allowNotEstablished` 设置为了 true，表示该 peer 如果没有正常工作不会影响 BGP Pod 创建。
+
+当然，除了跟外部 RR 建立 IBGP 连接，也可以跟其他外部 BGP server 建立 EBGP 连接，这个完全只取决于所添加 bgpPeer 的 `asn` 字段，要注意的只是 EBGP 连接通常存在条数限制。
 
 > 目前一个 network 最多只支持一个 `doesNotRouteTraffic` 为空或者 false 的 BGP peer
