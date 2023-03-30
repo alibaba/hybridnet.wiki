@@ -40,3 +40,38 @@ spec:
 当然，在不同 ToR 交换机下的节点也可以使用相同的 AS 号，目前来讲应该是更通用的拓扑，如图
 
 ![bgp-topologic-sample](https://github.com/alibaba/hybridnet/blob/main/docs/images/bgp-topologic-sample.jpeg)
+
+#### 跟外部 RR 建立 BGP 连接
+
+基于本文一开始的 Network 对象，如果需要节点上的 hybridnet-daemon pod 除了跟 ToR（192.168.56.254）建立 BGP 连接，同时还与另一个 RR（1.1.1.1） 建立 BGP 连接的话，可以将配置修改如下：
+
+```yaml
+apiVersion: networking.alibaba.com/v1
+kind: Network
+metadata:
+  name: network1
+spec:
+  nodeSelector:
+    network: network1
+  type: Underlay                # type 需要为 Underlay
+  mode: BGP                     # mode 需要为 BGP
+  netID: 100                    # Required.
+                                # For Underlay BGP network, netID refers to the AS number used by hybridnet
+                                # nodes which belongs to this network.
+  config:
+    bgpPeers:                         # Required. Only one BGP peer is supported now.
+      - asn: 200                      # Required. The AS number for remote BGP peer.
+        address: 192.168.56.254       # Required. The IP address for remote BGP peer. Usually is an address of a TOR switch.
+        gracefulRestartSeconds: 600   # Optional. Default 300.
+        password: "12345"             # Optional.
+      - asn: 100                     
+        address: 1.1.1.1           
+        gracefulRestartSeconds: 600 
+        password: "12345"            
+        doesNotRouteTraffic: true     # Optional. Whether the peer route traffic.
+        allowNotEstablished: true     # Optional. This affects whether pod can be created if this peer is down.
+```
+
+这里添加了一个 `1.1.1.1` 的 BGP peer，并且将 `doesNotRouteTraffic` 设置为了 true，表示不使用该 peer 的 address 作为容器网络的下一跳地址。同时将 `allowNotEstablished` 设置为了 true，表示该 peer 如果没有正常工作不会影响 BGP Pod 创建。
+
+> 目前一个 network 最多只支持一个 `doesNotRouteTraffic` 为空或者 false 的 BGP peer
