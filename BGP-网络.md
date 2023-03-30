@@ -78,4 +78,4 @@ spec:
 
 > 目前一个 network 最多只支持一个 `doesNotRouteTraffic` 为空或者 false 的 BGP peer
 
-除了跟外部 RR 建立 IBGP 连接，也可以跟其他外部 BGP server 建立 EBGP 连接，这个完全只取决于所添加 bgpPeer 的 `asn` 字段，要注意的只是 EBGP 连接通常存在条数限制。
+除了跟外部 RR 建立 IBGP 连接，也可以跟其他外部 BGP server 建立 EBGP 连接，这个完全只取决于所添加 bgpPeer 的 `asn` 字段，要注意的只是 EBGP 连接通常存在跨交换机跳数限制。
