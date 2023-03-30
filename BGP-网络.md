@@ -43,6 +43,8 @@ spec:
 
 #### 跟其他外部 BGP server 建立 BGP 连接
 
+> hybridnet 版本需要 >= v0.8.0
+
 这里基于本文一开始的 Network 对象举例。如果需要节点上的 hybridnet-daemon pod 除了跟 ToR（192.168.56.254）建立 EBGP 连接，同时还与另一个 RR（1.1.1.1） 建立 IBGP 连接的话，可以将配置修改如下：
 
 ```yaml
