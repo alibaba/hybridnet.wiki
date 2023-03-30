@@ -25,7 +25,7 @@ spec:
 
 ![bgp-topologic](https://github.com/alibaba/hybridnet/blob/main/docs/images/bgp-topologic.jpeg)
 
-在一个 BGP 网络域中，所有节点上的 hybridnet BGP server（hybridnet daemon Pod 中的一个进程）使用跟 Network 的 `spec.netID` 字段相同值的 AS 号与 `spec.config.bgpPeers[0].address` 地址对应的 BGP server 建立 (e)BGP 连接，并且宣告路由规则。`spec.netID` 应该与 `spec.config.bgpPeers[0].asn` 值不同，并且远端 BGP server 的地址应该是节点的默认网关地址。这个模型比较类似于 calico 的 [downward default model](https://projectcalico.docs.tigera.io/reference/architecture/design/l3-interconnect-fabric#the-downward-default-model) 
+在一个 BGP 网络域中，所有节点上的 hybridnet BGP server（hybridnet daemon Pod 中的一个进程）使用跟 Network 的 `spec.netID` 字段相同值的 AS 号与 `spec.config.bgpPeers[0].address` 地址对应的 BGP server 建立 BGP 连接（EBGP 和 IBGP 都可以），并且宣告路由规则。`spec.netID` 应该与 `spec.config.bgpPeers[0].asn` 值不同，并且远端 BGP server 的地址应该是节点的默认网关地址。这个模型比较类似于 calico 的 [downward default model](https://projectcalico.docs.tigera.io/reference/architecture/design/l3-interconnect-fabric#the-downward-default-model) 
 
 因为节点的默认路由即为 ToR 交换机的地址，节点上的 hybridnet BGP server 不会学习来自远端 BGP server 的路由宣告，只会单方面向远端宣告两种路由信息：
 1. 对于每个本节点存在的 Pod 地址，hybridnet BGP server 会宣告一条路由信息，路由信息中的下一跳地址为本节点地址，目标网段为 `/32`（或者 `/128`，如果是 ipv6）类型的网段，并且路由信息携带 `NO_EXPORT` 的社区属性
@@ -41,7 +41,7 @@ spec:
 
 ![bgp-topologic-sample](https://github.com/alibaba/hybridnet/blob/main/docs/images/bgp-topologic-sample.jpeg)
 
-#### 跟外部其他 BGP server 建立 BGP 连接
+#### 跟其他外部 BGP server 建立 BGP 连接
 
 这里基于本文一开始的 Network 对象举例。如果需要节点上的 hybridnet-daemon pod 除了跟 ToR（192.168.56.254）建立 EBGP 连接，同时还与另一个 RR（1.1.1.1） 建立 IBGP 连接的话，可以将配置修改如下：
 
@@ -74,6 +74,6 @@ spec:
 
 这里添加了一个 `1.1.1.1` 的 BGP peer，并且将 `doesNotRouteTraffic` 设置为了 true，表示不使用该 peer 的 address 作为容器网络的下一跳地址。同时将 `allowNotEstablished` 设置为了 true，表示该 peer 如果没有正常工作不会影响 BGP Pod 创建。
 
-当然，除了跟外部 RR 建立 IBGP 连接，也可以跟其他外部 BGP server 建立 EBGP 连接，这个完全只取决于所添加 bgpPeer 的 `asn` 字段，要注意的只是 EBGP 连接通常存在条数限制。
-
 > 目前一个 network 最多只支持一个 `doesNotRouteTraffic` 为空或者 false 的 BGP peer
+
+除了跟外部 RR 建立 IBGP 连接，也可以跟其他外部 BGP server 建立 EBGP 连接，这个完全只取决于所添加 bgpPeer 的 `asn` 字段，要注意的只是 EBGP 连接通常存在条数限制。
