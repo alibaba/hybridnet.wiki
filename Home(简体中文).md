@@ -13,6 +13,7 @@
     * [Kubevirt VM IP 保持](https://github.com/alibaba/hybridnet/wiki/Kubevirt-VM-IP-保持)
     * [指定 Network 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-Network-分配-IP)
     * [指定 Subnet 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-Subnet-分配-IP)
+    * [设置私有 Subnet](https://github.com/alibaba/hybridnet/wiki/设置私有-Subnet)
     * [指定 network type 分配 IP](https://github.com/alibaba/hybridnet/wiki/指定-network-type-分配-IP)
 - IPv6&双栈
     * [开启双栈支持](https://github.com/alibaba/hybridnet/wiki/开启双栈支持)
