@@ -76,6 +76,6 @@ spec:
 
 这里添加了一个 `1.1.1.1` 的 BGP peer，并且将 `doesNotRouteTraffic` 设置为了 true，表示不使用该 peer 的 address 作为容器网络的下一跳地址。同时将 `allowNotEstablished` 设置为了 true，表示该 peer 如果没有正常工作不会影响 BGP Pod 创建。
 
-> 目前一个 network 必须且只能有一个 `doesNotRouteTraffic` 为空或者 false 的 bgpPeer
+> bgp network 不需要一定有一个 `doesNotRouteTraffic` 为空或者 false 的 bgpPeer，如果不存在，容器会使用节点的默认网关作为出节点的下一跳地址
 
 除了跟外部 RR 建立 IBGP 连接，也可以跟其他外部 BGP server 建立 EBGP 连接，这个完全只取决于所添加 bgpPeer 的 `asn` 字段，要注意的只是 EBGP 连接通常存在跨交换机跳数限制。
